@@ -1,0 +1,11 @@
+import { Activity, Baby, BedDouble, CalendarDays, ChartNoAxesCombined, CreditCard, FlaskConical, HeartPulse, LayoutDashboard, Package, Pill, Settings, ShieldCheck, Stethoscope, Users, UserRoundCog } from "lucide-react";
+
+export const navigationGroups = [
+  { label: "OVERVIEW", items: [{ label: "Dashboard", href: "/", icon: LayoutDashboard, live: true }] },
+  { label: "PATIENT CARE", items: [{ label: "Patients", href: "/modules/patients", icon: Users, live: true }, { label: "Appointments", href: "/modules/appointments", icon: CalendarDays, live: true }, { label: "OPD", href: "/modules/opd", icon: Stethoscope }, { label: "IPD", href: "/modules/ipd", icon: BedDouble }] },
+  { label: "MATERNITY & GYNAECOLOGY", items: [{ label: "Gynaecology", href: "/modules/gynaecology", icon: HeartPulse }, { label: "Antenatal Care", href: "/modules/antenatal-care", icon: Activity }, { label: "Labour Room", href: "/modules/labour-room", icon: Baby }, { label: "Postnatal Care", href: "/modules/postnatal-care", icon: Baby }, { label: "Newborn Care", href: "/modules/newborn-care", icon: Baby }] },
+  { label: "HOSPITAL SERVICES", items: [{ label: "Laboratory", href: "/modules/laboratory", icon: FlaskConical }, { label: "Pharmacy", href: "/modules/pharmacy", icon: Pill }, { label: "Inventory", href: "/modules/inventory", icon: Package }] },
+  { label: "FINANCE", items: [{ label: "Billing & Payments", href: "/modules/billing-payments", icon: CreditCard }, { label: "Reports & Analytics", href: "/modules/reports-analytics", icon: ChartNoAxesCombined }] },
+  { label: "ADMINISTRATION", items: [{ label: "Doctors & Staff", href: "/modules/doctors-staff", icon: UserRoundCog }, { label: "Roles & Permissions", href: "/modules/roles-permissions", icon: ShieldCheck }, { label: "Settings", href: "/modules/settings", icon: Settings }] }
+];
+export const moduleNames: Record<string, string> = Object.fromEntries(navigationGroups.flatMap(g => g.items.map(i => [i.href.split("/").pop()!, i.label])));
