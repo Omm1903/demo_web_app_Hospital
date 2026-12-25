@@ -256,7 +256,7 @@ body, .app-frame { min-width:320px; }
 .specialty-hero { padding:52px 0 42px; }
 .specialty-eyebrow { margin:0 0 9px; color:#297C7B; font-size:14px; font-weight:800; letter-spacing:1.1px; }
 .specialty-hero h1 { margin:0; font-size:clamp(34px,4vw,51px); line-height:1.1; letter-spacing:-1.7px; font-weight:760; }
-.specialty-hero > p:last-child { max-width:640px; margin:16px 0 0; color:#536F7E; font-size:18px; line-height:1.5; }
+.specialty-hero > p.specialty-intro { max-width:640px; margin:16px 0 0; color:#536F7E; font-size:18px; line-height:1.5; }
 .specialty-hero > p.specialty-demo-note { width:fit-content; margin-top:18px; padding:8px 12px; border:1px solid #CDE4DE; border-radius:9px; background:#E9F5F2; color:#276963; font-size:14px; font-weight:650; }
 .specialty-section { padding-bottom:54px; }
 .specialty-section-head { margin-bottom:20px; }
@@ -357,8 +357,15 @@ body, .app-frame { min-width:320px; }
   .topbar-right { flex:none; }
   .topbar-identity { flex:1; min-width:0; }
   .topbar-identity strong { max-width:min(150px,calc(100vw - 208px)); font-size:14px; }
+  .profile-trigger { min-width:44px; justify-content:center; }
   .interactive-pill { font-size:12px; }
   .global-demo-notice { font-size:14px; }
+  .page-heading p:not(.eyebrow),.form-section-head p,.field-note,.record-empty { font-size:14px; line-height:1.5; }
+  .form-control,.form-grid .form-control,.directory-search input,.global-search input,.demo-assistant-question input,.demo-feedback-form textarea { font-size:16px; }
+  .button-link-primary,.button-link-secondary { white-space:normal; text-align:center; overflow-wrap:anywhere; }
+  .back-link,.field-link { min-height:44px; display:inline-flex; align-items:center; }
+  .directory-caption button { min-height:44px; }
+  .clinical-row-actions .button-link-secondary { min-height:44px; }
   .quick-actions button { min-height:52px; padding:8px 10px; font-size:14px; line-height:1.25; white-space:normal; }
   .quick-actions button svg { flex:none; }
   .kpi-card { min-height:150px; }
@@ -369,10 +376,44 @@ body, .app-frame { min-width:320px; }
   .patient-block strong,.patient-block small,.waiting-row strong,.waiting-row small { overflow:visible; text-overflow:clip; white-space:normal; overflow-wrap:anywhere; }
   .waiting-row { flex-wrap:wrap; padding:10px 0; }
   .waiting-row button { margin-left:auto; }
+  .mobile-person > span:nth-child(2) { min-width:0; }
+  .mobile-person strong,.mobile-person small { overflow-wrap:anywhere; }
+  .mobile-person strong { font-size:16px; }
+  .mobile-person small,.mobile-patient-meta b,.mobile-patient-bottom,.pagination,.directory-caption { font-size:14px; }
+  .mobile-patient-bottom { flex-wrap:wrap; }
+  .profile-person > div { min-width:0; }
+  .profile-person h1 { overflow-wrap:anywhere; }
+  .profile-actions a { font-size:14px; }
+  .detail-grid span,.detail-grid strong,.history-list small,.mini-record,.mini-record small { font-size:14px; }
+  .history-list > div { display:grid; grid-template-columns:34px minmax(0,1fr); gap:6px 10px; padding:12px 0; }
+  .history-list > div > div { min-width:0; }
+  .history-list small { white-space:normal; overflow-wrap:anywhere; }
+  .history-list > div > .inline-flex { grid-column:2; justify-self:start; }
+  .mini-record { flex-wrap:wrap; }
+  .mini-record span { min-width:0; overflow-wrap:anywhere; }
+  .schedule-view-switch button { min-height:44px; font-size:14px; }
+  .schedule-item { display:grid; grid-template-columns:70px minmax(0,1fr); align-items:start; gap:8px 10px; padding:14px 0; }
+  .schedule-time { grid-column:1; grid-row:1; width:auto; }
+  .schedule-time small { font-size:14px; }
+  .schedule-main { grid-column:2; grid-row:1; min-width:0; }
+  .schedule-patient { font-size:16px; overflow-wrap:anywhere; }
+  .schedule-main small,.schedule-reason { font-size:14px; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+  .schedule-item > .inline-flex { grid-column:1; grid-row:2; margin-left:0; max-width:100%; white-space:normal; }
+  .schedule-actions { grid-column:2; grid-row:2; flex-wrap:wrap; justify-content:flex-end; margin:0; }
+  .schedule-actions > button { min-height:44px; font-size:14px; }
+  .week-appointment { grid-template-columns:70px minmax(0,1fr); gap:5px 9px; padding:12px; }
+  .week-appointment strong,.week-appointment a,.week-appointment small { font-size:14px; }
+  .week-appointment a { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+  .week-appointment small { display:block; grid-column:1 / -1; }
+  .week-appointment > .inline-flex { grid-column:1 / -1; grid-row:auto; }
+  .week-appointment > div { grid-column:1 / -1; }
+  .week-appointment button,.week-appointment > div > a { min-height:44px; font-size:14px; padding:8px; }
   .activity-list { gap:12px; }
   .demo-tour-tooltip { max-height:min(58dvh,440px); }
   .demo-tour-controls button { min-height:44px; font-size:14px; }
   .demo-assistant-actions button { font-size:14px; }
+  .specialty-hero > p.specialty-intro { font-size:16px; }
+  .specialty-hero > p.specialty-demo-note { font-size:14px; }
   .specialty-card { min-height:178px; }
 }
 @media (max-width:390px) {
@@ -382,6 +423,8 @@ body, .app-frame { min-width:320px; }
   .section-title { align-items:flex-start; flex-wrap:wrap; }
   .section-title > div { min-width:0; }
   .count-pill,.subtle-total { white-space:normal; }
+  .appointment-row .inline-flex { display:inline-flex; }
+  .patient-block small { max-width:none; }
   .specialty-brand img { width:118px; height:48px; }
   .specialty-brand span { max-width:140px; }
 }
