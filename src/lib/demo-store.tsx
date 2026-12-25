@@ -62,6 +62,8 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     demoService.save(next);
     setData(next);
   };
+  // The returned handler runs only after a user action; it does not read the ref during render.
+  // eslint-disable-next-line react-hooks/refs
   const mutation = <A extends unknown[]>(capability: Capability, operation: (data: DemoData, ...args: A) => DemoData) => (...args: A) => commit(current => operation(current, ...args), capability);
   const services: ServiceActions = {
     addCharge: mutation("billing", addCharge), saveLabTest: mutation("laboratory", saveLabTest), requestLab: mutation("laboratory", requestLab), updateLab: mutation("laboratory", updateLab),

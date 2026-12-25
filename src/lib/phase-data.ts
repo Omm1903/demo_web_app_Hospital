@@ -22,8 +22,8 @@ export const initialServiceRates: ServiceRate[] = [
   { id: "RATE-VISIT", name: "Inpatient doctor visit", department: "IPD", category: "Consultation", price: 700 }
 ];
 export const initialStockItems: StockItem[] = [
-  { id: "ST-101", name: "Sample medicine entry", category: "Medicine", unit: "tablet", reorderLevel: 20, batches: [{ id: "BT-101", code: "DEMO-M01", expiry: "2028-12-31", quantity: 120, purchasePrice: 8, sellingPrice: 12 }] },
-  { id: "ST-102", name: "Demo antiseptic solution", category: "Medicine", unit: "bottle", reorderLevel: 8, batches: [{ id: "BT-102", code: "DEMO-M02", expiry: "2028-06-30", quantity: 24, purchasePrice: 45, sellingPrice: 70 }] },
+  { id: "ST-101", name: "Folic acid tablet", category: "Medicine", unit: "tablet", reorderLevel: 20, batches: [{ id: "BT-101", code: "DEMO-M01", expiry: "2028-12-31", quantity: 120, purchasePrice: 8, sellingPrice: 12 }] },
+  { id: "ST-102", name: "Povidone-iodine solution", category: "Medicine", unit: "bottle", reorderLevel: 8, batches: [{ id: "BT-102", code: "DEMO-M02", expiry: "2028-06-30", quantity: 24, purchasePrice: 45, sellingPrice: 70 }] },
   { id: "ST-103", name: "Sterile gloves", category: "Surgical consumable", unit: "pair", reorderLevel: 30, batches: [{ id: "BT-103", code: "DEMO-S01", expiry: "2028-10-31", quantity: 90, purchasePrice: 18, sellingPrice: 25 }] },
   { id: "ST-104", name: "Sample collection tube", category: "Laboratory supply", unit: "piece", reorderLevel: 25, batches: [{ id: "BT-104", code: "DEMO-L01", expiry: "2029-01-31", quantity: 75, purchasePrice: 12, sellingPrice: 18 }] },
   { id: "ST-105", name: "Portable monitor", category: "Medical equipment", unit: "unit", reorderLevel: 1, batches: [{ id: "BT-105", code: "DEMO-E01", quantity: 3, purchasePrice: 12500, sellingPrice: 0 }] },

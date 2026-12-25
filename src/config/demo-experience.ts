@@ -12,8 +12,8 @@ export type TourStep = {
 };
 
 const appointmentRoute = () => "/modules/appointments";
-export const tourSteps: TourStep[] = [
-  { id: "dashboard", title: "Hospital dashboard", description: "See today's appointments, patients, beds and collections in one place.", route: () => maternityDemoRoute, target: '[data-demo-tour="dashboard-overview"]' },
+const allDoctorSteps: TourStep[] = [
+  { id: "dashboard", title: "Doctor's workspace", description: "Review today's care activity and open the patient workflows from your workspace.", route: () => maternityDemoRoute, target: '[data-demo-tour="role-dashboard"]' },
   { id: "register", title: "Register a patient", description: "Add a fictional patient here. You can also continue with a sample record.", route: () => "/modules/patients/new", target: '[data-demo-tour="patient-registration"] .form-section:first-child' },
   { id: "profile", title: "Patient profile", description: "Review patient details and visit history. Book a visit from this profile.", route: context => `/modules/patients/${context.patientId}`, target: '[data-demo-tour="patient-profile"]' },
   { id: "booking", title: "Book an appointment", description: "Choose a doctor and an open time. You may book a demo visit or continue.", route: context => `/modules/appointments/new?patient=${context.patientId}`, target: '[data-demo-tour="appointment-booking"] .form-section:first-child' },
@@ -45,8 +45,13 @@ export const tourSteps: TourStep[] = [
   { id: "roles", title: "Role switching", description: "Preview the hospital workspace for different demo roles.", route: () => "/modules/roles-permissions", target: '[data-demo-tour="role-switching"]' },
   { id: "settings", title: "Hospital settings", description: "Customize hospital details while Enclecta branding stays in place.", route: () => "/modules/settings", target: '[data-demo-tour="hospital-settings"]' }
 ];
+export const tourSteps: TourStep[] = allDoctorSteps.filter(step => [
+  "dashboard", "register", "profile", "booking", "management", "arrival", "waiting",
+  "consultation", "complete", "pregnancy-timeline", "admission", "delivery", "newborn"
+].includes(step.id));
 export const ownerTourSteps: TourStep[] = [
   { id: "owner-overview", title: "Hospital overview", description: "See current visits, beds, collections and activity.", route: () => maternityDemoRoute, target: '[data-demo-tour="dashboard-overview"]' },
+  { id: "owner-admissions", title: "Admissions and beds", description: "Review current admissions and bed availability by ward.", route: () => "/modules/ipd", target: '[data-demo-tour="bed-management"]' },
   { id: "owner-billing", title: "Patient billing", description: "Review recorded services and outstanding invoices.", route: () => "/modules/billing-payments", target: '[data-demo-tour="billing-overview"]' },
   { id: "owner-reports", title: "Financial visibility", description: "Compare billed revenue, collections and recorded expenses.", route: () => "/modules/reports-analytics", target: '[data-demo-tour="financial-reports"]' },
   { id: "owner-inventory", title: "Stock visibility", description: "Check low-stock items, purchases and stock movement.", route: () => "/modules/inventory", target: '[data-demo-tour="inventory-overview"]' },
@@ -58,7 +63,7 @@ export const tourCompletionText = "You've explored the core hospital workflows. 
 
 export type AssistantAction = { id: string; label: string; kind: "tour" | "owner-tour" | "route" | "modules" | "feedback" | "restart"; route?: string };
 export const assistantQuickActions: AssistantAction[] = [
-  { id: "guide", label: "Guide me through the system", kind: "tour" },
+  { id: "guide", label: "Doctor's Journey", kind: "tour" },
   { id: "owner", label: "Hospital owner tour", kind: "owner-tour" },
   { id: "register", label: "Register a patient", kind: "route", route: "/modules/patients/new" },
   { id: "book", label: "Book an appointment", kind: "route", route: "/modules/appointments/new" },
@@ -84,14 +89,14 @@ export const helpTopics: HelpTopic[] = [
   { keywords: ["bill", "invoice", "payment", "refund", "insurance"], response: "Billing brings recorded services into patient invoices and tracks simulated payments, refunds and insurance cases.", route: "/modules/billing-payments", routeLabel: "Open Billing" },
   { keywords: ["finance", "revenue", "expense", "report", "analytics"], response: "Reports separate billed revenue from collections and let you filter, print or export demo activity.", route: "/modules/reports-analytics", routeLabel: "Open Reports" },
   { keywords: ["staff", "shift", "attendance", "doctor schedule", "leave"], response: "Doctors & Staff manages schedules, leave, staff shifts and attendance.", route: "/modules/doctors-staff", routeLabel: "Open Doctors & Staff" },
-  { keywords: ["role", "permission", "owner tour"], response: "Switch demo roles to preview relevant navigation and actions. These are frontend restrictions only.", route: "/modules/roles-permissions", routeLabel: "Open Roles" },
+  { keywords: ["role", "permission", "owner tour"], response: "Switch demo roles to preview the relevant hospital workspace and actions.", route: "/modules/roles-permissions", routeLabel: "Open Roles" },
   { keywords: ["setting", "hospital name", "branding", "logo"], response: "Hospital settings can be customized locally. The official Enclecta logo stays separate.", route: "/modules/settings", routeLabel: "Open Settings" },
   { keywords: ["book", "appointment", "schedule", "doctor", "slot"], response: "Choose a patient, doctor and available time to book an appointment.", route: "/modules/appointments/new", routeLabel: "Book an appointment" },
   { keywords: ["patient", "profile", "record"], response: "The Patients area lets you search records, open profiles and review visit history.", route: "/modules/patients", routeLabel: "Open Patients" },
   { keywords: ["dashboard", "overview", "statistics", "beds", "collections"], response: "The dashboard shows today's key hospital activity and quick actions.", route: maternityDemoRoute, routeLabel: "Open dashboard" },
   { keywords: ["module"], response: "Patient care, maternity, hospital services, finance and administration modules are interactive.", route: maternityDemoRoute, routeLabel: "Explore navigation" },
   { keywords: ["feedback", "requirement", "question", "customize"], response: "You can record requirements and questions locally in this assistant. They are not sent to Enclecta." },
-  { keywords: ["tour", "guide", "help"], response: "Use the guided tour to explore the dashboard, patients and appointments step by step." }
+  { keywords: ["tour", "guide", "help"], response: "Choose the Doctor's Journey or Hospital Owner's Journey to explore available workflows step by step." }
 ];
 
 export function findHelpTopic(input: string): HelpTopic | null {

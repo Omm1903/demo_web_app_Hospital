@@ -63,6 +63,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
     dismissWelcome(); setAssistantOpen(false);
     if (!restart && tour.status === "paused") { openStep(tour.index); return; }
     if (mode === "owner" && data.role !== "Administrator") setRole("Administrator");
+    if (mode === "core" && data.role !== "Doctor") setRole("Doctor");
     openStep(0, { ...initialTour, mode, patientId: data.appointments.find(a => a.status === "Scheduled")?.patientId ?? data.patients[0]?.id ?? "P-1046" });
   };
   const onAppointmentAdvanced = (id: string, status: AppointmentStatus) => {
@@ -129,10 +130,10 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
   return <TourContextValue.Provider value={{ journeyId: tour.status === "active" ? tour.journeyId : null, active: tour.status === "active", onAppointmentAdvanced }}>
     {children}
     {hydrated && inDemo && <>
-      <Modal open={welcome} onOpenChange={open => { if (!open) dismissWelcome(); }} title="Welcome to Your Hospital Management System Demo" description="Explore how this system simplifies your hospital's daily operations.">
+      <Modal open={welcome} onOpenChange={open => { if (!open) dismissWelcome(); }} title="Explore the Enclecta interactive demo" description="Choose a guided journey or explore the hospital workspace at your own pace.">
         <div className="demo-welcome-brand"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} unoptimized priority /></div>
-        <p className="demo-welcome-notice">All records and hospital information in this demo are fictional.</p>
-        <div className="demo-welcome-actions"><Button onClick={() => start(true)}>Start Guided Tour</Button><Button variant="secondary" onClick={dismissWelcome}>Explore Independently</Button></div>
+        <p className="demo-welcome-notice">All records are fictional. Please do not enter real patient information.</p>
+        <div className="demo-welcome-actions"><Button onClick={() => start(true)}>Doctor&apos;s Journey</Button><Button variant="secondary" onClick={() => start(true, "owner")}>Hospital Owner&apos;s Journey</Button><Button variant="ghost" onClick={dismissWelcome}>Explore Independently</Button></div>
       </Modal>
       {tour.status === "active" && !welcome && <div className="demo-tour-layer">
         {targetRect && onScreen && <div className="demo-tour-highlight" aria-hidden="true" style={{ top: Math.max(4, targetRect.top - 6), left: Math.max(4, targetRect.left - 6), width: Math.min(window.innerWidth - 8, targetRect.width + 12), height: targetRect.height + 12 }} />}

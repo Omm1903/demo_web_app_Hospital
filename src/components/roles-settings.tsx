@@ -10,7 +10,6 @@ import { hospital } from "@/config/hospital";
 import { rolePermissions, roles } from "@/config/permissions";
 import { useDemo } from "@/lib/demo-store";
 import { formatDate } from "@/lib/format";
-import type { DemoRole } from "@/lib/types";
 
 export function RolesDashboard() {
   const { data, setRole } = useDemo();

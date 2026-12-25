@@ -20,7 +20,7 @@ const patients: Patient[] = [
 export function seedDemoData(): DemoData {
   const offsetDay = (days: number) => dateKey(new Date(Date.now() + days * 86400000));
   const appointments: Appointment[] = [
-    ["A-201", "P-1042", "Dr. Nandita Rao", 9, 15, "Antenatal review", "Completed"],
+    ["A-201", "P-1042", "Dr. Nandita Rao", 9, 15, "Postnatal review", "Completed"],
     ["A-202", "P-1043", "Dr. Rhea Kapoor", 9, 45, "Gynaecology consult", "Waiting"],
     ["A-203", "P-1044", "Dr. Nandita Rao", 10, 30, "Antenatal review", "Waiting"],
     ["A-204", "P-1046", "Dr. Rhea Kapoor", 11, 15, "Follow-up visit", "Scheduled"],
@@ -56,7 +56,7 @@ export function seedDemoData(): DemoData {
   return syncRecordedCharges(upgradeDemoData({
     version: 3, patients: patients.map(p => ({ ...p, status: "Active" as const, assignedDoctor: p.type === "Maternity" ? "Dr. Nandita Rao" : "Dr. Rhea Kapoor" })), appointments, admissions: admissions.map(a => ({ ...a, status: "Active" as const, doctor: a.ward === "Gynaecology" ? "Dr. Rhea Kapoor" : "Dr. Nandita Rao", reason: a.ward === "Postnatal" ? "Post-delivery observation" : "Inpatient care" })),
     consultations: [
-      { id:"C-101", appointmentId:"A-201", patientId:"P-1042", doctor:"Dr. Nandita Rao", status:"Completed", startedAt:atLocal(0,9,15), completedAt:atLocal(0,9,45), complaints:"Routine antenatal review", vitals:"Recorded in visit notes", examination:"Review completed", diagnosis:"Doctor-recorded routine review", notes:"Fictional sample consultation", medicines:[{name:"Sample medicine entry",dosage:"Doctor recorded",frequency:"Doctor recorded",duration:"Doctor recorded",instructions:"Fictional demonstration entry"}], labRequests:"", followUpDate:offsetDay(14) },
+      { id:"C-101", appointmentId:"A-201", patientId:"P-1042", doctor:"Dr. Nandita Rao", status:"Completed", startedAt:atLocal(0,9,15), completedAt:atLocal(0,9,45), complaints:"Postnatal follow-up", vitals:"Recorded in visit notes", examination:"Recovery review recorded", diagnosis:"Doctor-recorded postnatal review", notes:"Follow-up recorded after recent delivery; all details are fictional.", medicines:[{name:"Folic acid tablet",dosage:"Doctor recorded",frequency:"Doctor recorded",duration:"Doctor recorded",instructions:"Fictional medicine record"}], labRequests:"", followUpDate:offsetDay(14) },
       { id:"C-102", appointmentId:"A-191", patientId:"P-1046", doctor:"Dr. Rhea Kapoor", status:"Completed", startedAt:atLocal(-1,11), completedAt:atLocal(-1,11,30), complaints:"Follow-up consultation", vitals:"", examination:"Review completed", diagnosis:"Doctor-recorded follow-up", notes:"Fictional sample consultation", medicines:[], labRequests:"", followUpDate:offsetDay(20) }
     ],
     gynaecologyRecords: [{ id:"GYN-101", consultationId:"C-102", patientId:"P-1046", menstrualHistory:"Recorded by clinician", obstetricHistory:"", medicalSurgicalHistory:"", complaints:"Follow-up", examination:"", investigations:"", assessment:"Doctor-recorded review", treatment:"", followUp:"Review planned" }],

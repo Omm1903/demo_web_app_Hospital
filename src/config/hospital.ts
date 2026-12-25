@@ -6,7 +6,7 @@ export const hospital = {
   developerLabel: "Developed by Enclecta Ventures LLP",
   developerLogoPath: "/enclecta-ventures-logo.png" as string | null,
   demoIndicator: "Interactive Demo",
-  demoNotice: "This is an interactive software demonstration. All patient records and hospital data are fictional.",
+  demoNotice: "Interactive demo with fictional records. Please do not enter real patient information.",
   phone: "+91 80 4000 2200",
   email: "hello@aarogyahospital.example",
   location: "Bengaluru, Karnataka",

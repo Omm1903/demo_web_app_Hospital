@@ -20,7 +20,8 @@ test("laboratory request follows sample, processing and manual reporting", () =>
 
 test("pharmacy and inventory share batches and prevent negative or expired dispensing", () => {
   let data = seedDemoData();
-  const item = data.stockItems.find(entry => entry.name === "Sample medicine entry")!;
+  const prescribedName = data.consultations.find(entry => entry.id === "C-101")?.medicines[0]?.name;
+  const item = data.stockItems.find(entry => entry.name === prescribedName)!;
   const batch = item.batches[0];
   const before = batch.quantity;
   data = dispenseMedicine(data, { patientId: "P-1042", consultationId: "C-101", itemId: item.id, batchId: batch.id, quantity: 3 });
