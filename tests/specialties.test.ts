@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleNames, navigationGroups } from "../src/config/navigation";
-import { maternityDemoRoute, specialties } from "../src/config/specialties";
+import { dentalDemoRoute, maternityDemoRoute, specialties } from "../src/config/specialties";
 
-test("specialty catalogue has one active, shareable demo and eleven upcoming cards", () => {
+test("specialty catalogue has two active, shareable demos and ten upcoming cards", () => {
   assert.equal(specialties.length,12);
   assert.equal(new Set(specialties.map(s=>s.id)).size,12);
   assert.deepEqual(specialties.map(s=>s.name),["Gynaecology & Maternity","Dental","Orthopaedics","General & Multispeciality","Paediatrics","Dermatology","Ophthalmology","Cardiology","ENT","Physiotherapy & Rehabilitation","Urology","Diagnostic & Pathology Centres"]);
-  assert.deepEqual(specialties.filter(s=>s.status==="available").map(s=>s.route),[maternityDemoRoute]);
+  assert.deepEqual(specialties.filter(s=>s.status==="available").map(s=>s.route),[maternityDemoRoute,dentalDemoRoute]);
   assert.ok(specialties.filter(s=>s.status==="coming-soon").every(s=>s.route===null));
   assert.ok(specialties.every(s=>s.description&&s.icon));
 });

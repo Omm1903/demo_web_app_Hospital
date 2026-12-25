@@ -12,3 +12,11 @@ export const hospital = {
   location: "Bengaluru, Karnataka",
   demoLabel: "Fictional demo data"
 } as const;
+
+export const dentalHospital = {
+  name: "Aarogya Dental & Implant Centre",
+  phone: "+91 80 4000 2260",
+  email: "hello@aarogyadental.example",
+  location: "Bengaluru, Karnataka",
+  demoNotice: "Interactive dental demo with fictional records. Please do not enter real patient information."
+} as const;

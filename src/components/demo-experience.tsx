@@ -23,7 +23,7 @@ export function useDemoTour() { const value = useContext(TourContextValue); if (
 export function DemoExperienceProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const inDemo = pathname !== "/";
+  const inDemo = pathname !== "/" && !pathname.startsWith("/demo/dental");
   const { data, ready, setRole } = useDemo();
   const [hydrated, setHydrated] = useState(false);
   const [welcome, setWelcome] = useState(false);

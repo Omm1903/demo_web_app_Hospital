@@ -1,0 +1,32 @@
+import type { AppointmentStatus, PaymentMethod } from "@/lib/types";
+
+export type DentalRole = "Clinic Owner" | "Dentist" | "Receptionist" | "Dental Assistant" | "Accountant";
+export type Dentition = "Permanent" | "Primary";
+export type DentalPatient = { id: string; name: string; age: number; phone: string; email: string; allergies: string; medicalHistory: string; dentalHistory: string; createdAt: string };
+export type Dentist = { id: string; name: string; specialty: string; availableDays: number[]; workStart: string; workEnd: string; fee: number; active: boolean };
+export type DentalChair = { id: string; name: string; status: "Available" | "Maintenance"; note: string };
+export type DentalAppointment = { id: string; patientId: string; dentistId: string; chairId: string; at: string; type: string; status: AppointmentStatus; notes: string; followUpFor?: string };
+export type ToothRecord = { id: string; patientId: string; tooth: string; dentition: Dentition; status: "Existing condition" | "Observation" | "Planned" | "Completed"; note: string; at: string };
+export type DentalConsultation = { id: string; patientId: string; appointmentId?: string; dentistId: string; at: string; complaint: string; examination: string; findings: string; diagnosis: string; notes: string; prescription: string; followUpDate: string; status: "Draft" | "Completed" };
+export type DentalProcedure = { id: string; type: string; teeth: string[]; dentistId: string; status: "Planned" | "In progress" | "Completed"; charge: number; scheduledAt: string; completedAt?: string; notes: string; visits: { at: string; note: string }[] };
+export type TreatmentPlan = { id: string; patientId: string; dentistId: string; title: string; status: "Draft" | "Proposed" | "Approved" | "In progress" | "Completed"; createdAt: string; approvedAt?: string; procedures: DentalProcedure[] };
+export type DentalImaging = { id: string; patientId: string; type: string; at: string; note: string; asset: string };
+export type DentalLabOrder = { id: string; patientId: string; type: string; laboratory: string; due: string; charge: number; status: "Requested" | "In progress" | "Ready" | "Delivered"; note: string };
+export type DentalInvoice = { id: string; patientId: string; procedureIds: string[]; labOrderIds: string[]; description: string; amount: number; paid: number; status: "Draft" | "Finalized"; at: string };
+export type DentalPayment = { id: string; invoiceId: string; amount: number; method: PaymentMethod; kind: "Advance" | "Payment"; at: string; reference: string };
+export type DentalBatch = { id: string; code: string; quantity: number; expiry: string; purchasePrice: number };
+export type DentalStockItem = { id: string; name: string; category: string; unit: string; reorderLevel: number; batches: DentalBatch[] };
+export type DentalSupplier = { id: string; name: string; phone: string };
+export type DentalStockMovement = { id: string; itemId: string; batchId: string; quantity: number; type: "Purchase" | "Adjustment"; supplierId?: string; at: string };
+export type SterilizationRecord = { id: string; instrumentBatch: string; cycle: string; at: string; staff: string; note: string };
+export type DentalStaff = { id: string; name: string; role: DentalRole; shift: string; active: boolean };
+export type DentalExpense = { id: string; description: string; amount: number; at: string };
+export type DentalSettings = { name: string; phone: string; email: string; address: string };
+export type DentalData = {
+  version: 1; patients: DentalPatient[]; dentists: Dentist[]; chairs: DentalChair[]; appointments: DentalAppointment[];
+  teeth: ToothRecord[]; consultations: DentalConsultation[]; plans: TreatmentPlan[]; imaging: DentalImaging[];
+  labOrders: DentalLabOrder[]; invoices: DentalInvoice[]; payments: DentalPayment[]; inventory: DentalStockItem[];
+  rates: { type: string; price: number }[];
+  suppliers: DentalSupplier[]; stockMovements: DentalStockMovement[]; sterilization: SterilizationRecord[];
+  staff: DentalStaff[]; expenses: DentalExpense[]; settings: DentalSettings; role: DentalRole;
+};

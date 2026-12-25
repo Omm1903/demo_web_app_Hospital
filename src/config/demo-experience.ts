@@ -123,3 +123,31 @@ export function contextHelp(pathname: string) {
   if (pathname.startsWith("/modules/appointments")) return "On this screen, you can book visits and move patients through the appointment journey.";
   return "I can guide you through the dashboard, patient records and appointments. Try a quick action below.";
 }
+
+export type DentalTourStep = { id: string; title: string; description: string; route: string; target: string };
+export const dentalDentistTour: DentalTourStep[] = [
+  { id: "patient", title: "Patient profile", description: "Review a fictional patient's dental and medical history.", route: "/demo/dental/patients", target: "patient-profile" },
+  { id: "chart", title: "Dental chart", description: "Select FDI tooth numbers and record clinician-entered observations.", route: "/demo/dental/chart", target: "odontogram" },
+  { id: "consultation", title: "Consultation", description: "Document examination, findings and a follow-up without automated advice.", route: "/demo/dental/consultations", target: "dental-consultation" },
+  { id: "plan", title: "Treatment plan", description: "Add procedures and record patient approval before treatment.", route: "/demo/dental/treatments", target: "treatment-plan" },
+  { id: "procedure", title: "Procedure record", description: "Track a visit and mark a planned procedure in progress or complete.", route: "/demo/dental/treatments", target: "procedure-record" },
+  { id: "follow-up", title: "Follow-up", description: "Book the next visit with a dentist and an available chair.", route: "/demo/dental/appointments", target: "follow-up" }
+];
+export const dentalOwnerTour: DentalTourStep[] = [
+  { id: "dashboard", title: "Clinic dashboard", description: "See today's appointments, treatment progress and collections.", route: "/demo/dental", target: "dental-dashboard" },
+  { id: "chairs", title: "Chair management", description: "Review allocations, schedules and maintenance status.", route: "/demo/dental/chairs", target: "chairs" },
+  { id: "billing", title: "Billing", description: "Prepare a demo invoice and track partial payments.", route: "/demo/dental/billing", target: "billing" },
+  { id: "inventory", title: "Inventory", description: "Check stock batches, purchases and low-stock items.", route: "/demo/dental/inventory", target: "inventory" },
+  { id: "reports", title: "Financial reports", description: "Compare billed revenue, collections, expenses and outstanding balances.", route: "/demo/dental/reports", target: "reports" }
+];
+export const dentalHelpTopics = [
+  { words: ["patient", "register", "history"], answer: "Use Patients to register fictional records and review their dental and medical history.", route: "/demo/dental/patients" },
+  { words: ["tooth", "chart", "odontogram"], answer: "The chart records observations against FDI tooth numbers. Select one or more teeth, then save a note.", route: "/demo/dental/chart" },
+  { words: ["appointment", "follow-up", "chair booking"], answer: "Appointments checks dentist hours and chair conflicts before saving a visit.", route: "/demo/dental/appointments" },
+  { words: ["treatment", "procedure", "plan"], answer: "Treatment Plans tracks proposed procedures, approval, visits and completion entered by the dentist.", route: "/demo/dental/treatments" },
+  { words: ["chair", "maintenance"], answer: "Chairs shows scheduled visits and manually recorded maintenance status.", route: "/demo/dental/chairs" },
+  { words: ["image", "x-ray", "laboratory", "crown"], answer: "Imaging and Lab stores fictional assets and work orders without interpreting images.", route: "/demo/dental/lab" },
+  { words: ["bill", "invoice", "payment", "receipt"], answer: "Billing creates invoices from completed services and records simulated partial payments.", route: "/demo/dental/billing" },
+  { words: ["stock", "inventory", "sterilization"], answer: "Inventory tracks batches and staff-entered sterilization logs. The logs do not verify compliance.", route: "/demo/dental/inventory" },
+  { words: ["report", "revenue", "expense"], answer: "Reports summarizes recorded appointments, procedures, billing and inventory.", route: "/demo/dental/reports" }
+];

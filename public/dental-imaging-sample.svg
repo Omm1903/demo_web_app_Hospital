@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">Fictional dental imaging sample</title>
+  <desc id="desc">Illustrative tooth outlines for a demo record. Not a diagnostic image.</desc>
+  <rect width="720" height="420" fill="#173B54"/>
+  <rect x="24" y="24" width="672" height="372" rx="16" fill="#284F65" stroke="#85A9B7"/>
+  <g fill="none" stroke="#B9D9DC" stroke-width="8" opacity=".75">
+    <path d="M104 122c-24 16-23 51-9 71 12 17 12 55 28 63 21 10 18-45 35-45s14 55 35 45c16-8 16-46 28-63 15-21 13-55-9-71-21-16-38 0-54 3-16-3-34-19-54-3Z"/>
+    <path d="M261 110c-24 16-23 51-9 71 12 17 12 55 28 63 21 10 18-45 35-45s14 55 35 45c16-8 16-46 28-63 15-21 13-55-9-71-21-16-38 0-54 3-16-3-34-19-54-3Z"/>
+    <path d="M418 118c-24 16-23 51-9 71 12 17 12 55 28 63 21 10 18-45 35-45s14 55 35 45c16-8 16-46 28-63 15-21 13-55-9-71-21-16-38 0-54 3-16-3-34-19-54-3Z"/>
+  </g>
+  <text x="360" y="328" text-anchor="middle" fill="#DCEBEC" font-family="Arial,sans-serif" font-size="22" font-weight="bold">ILLUSTRATIVE DEMO IMAGE</text>
+  <text x="360" y="358" text-anchor="middle" fill="#BED3DB" font-family="Arial,sans-serif" font-size="14">NOT FOR DIAGNOSTIC USE</text>
+</svg>
