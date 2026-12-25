@@ -4,7 +4,7 @@ export const hospital = {
   initials: "A",
   developer: "Enclecta Ventures LLP",
   developerLabel: "Developed by Enclecta Ventures LLP",
-  developerLogoPath: null as string | null,
+  developerLogoPath: "/enclecta-ventures-logo.png" as string | null,
   demoIndicator: "Interactive Demo",
   demoNotice: "This is an interactive software demonstration. All patient records and hospital data are fictional.",
   phone: "+91 80 4000 2200",

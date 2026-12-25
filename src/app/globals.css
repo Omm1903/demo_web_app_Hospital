@@ -37,7 +37,7 @@ body, .app-frame { min-width:320px; }
 .global-demo-notice button { width:36px; height:36px; flex:none; display:grid; place-items:center; border-radius:8px; }.global-demo-notice button:hover { background:#DDEDEC; }
 .demo-dot { width:7px; height:7px; background:#35A480; border-radius:50%; }
 .powered { margin-top:9px; font-size:10px; color:#93A2AB; white-space:nowrap; }
-.developer-logo { display:block; width:auto; max-width:145px; height:auto; max-height:38px; object-fit:contain; object-position:left center; margin-top:11px; }
+.developer-logo { display:block; width:190px; max-width:100%; height:66px; object-fit:cover; object-position:center; margin-top:7px; }
 .powered strong { font-weight:700; color:#6C8190; }
 .collapse-toggle { position:absolute; right:-13px; top:91px; width:26px; height:26px; align-items:center; justify-content:center; color:#6A7E8B; background:white; border:1px solid var(--line); border-radius:50%; box-shadow:0 2px 4px #173B5410; }
 .main-area { margin-left:250px; min-width:0; transition:margin-left .2s ease; }
