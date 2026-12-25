@@ -1,4 +1,5 @@
 import type { AppointmentStatus } from "@/lib/types";
+import { maternityDemoRoute } from "@/config/specialties";
 
 export type TourContext = { patientId: string; journeyId: string | null };
 export type TourStep = {
@@ -12,7 +13,7 @@ export type TourStep = {
 
 const appointmentRoute = () => "/modules/appointments";
 export const tourSteps: TourStep[] = [
-  { id: "dashboard", title: "Hospital dashboard", description: "See today's appointments, patients, beds and collections in one place.", route: () => "/", target: '[data-demo-tour="dashboard-overview"]' },
+  { id: "dashboard", title: "Hospital dashboard", description: "See today's appointments, patients, beds and collections in one place.", route: () => maternityDemoRoute, target: '[data-demo-tour="dashboard-overview"]' },
   { id: "register", title: "Register a patient", description: "Add a fictional patient here. You can also continue with a sample record.", route: () => "/modules/patients/new", target: '[data-demo-tour="patient-registration"] .form-section:first-child' },
   { id: "profile", title: "Patient profile", description: "Review patient details and visit history. Book a visit from this profile.", route: context => `/modules/patients/${context.patientId}`, target: '[data-demo-tour="patient-profile"]' },
   { id: "booking", title: "Book an appointment", description: "Choose a doctor and an open time. You may book a demo visit or continue.", route: context => `/modules/appointments/new?patient=${context.patientId}`, target: '[data-demo-tour="appointment-booking"] .form-section:first-child' },
@@ -59,8 +60,8 @@ export const helpTopics: HelpTopic[] = [
   { keywords: ["postnatal", "maternal recovery"], response: "Postnatal Care stores recovery and nursing observations after delivery.", route: "/modules/postnatal-care", routeLabel: "Open Postnatal Care" },
   { keywords: ["book", "appointment", "schedule", "doctor", "slot"], response: "Choose a patient, doctor and available time to book an appointment.", route: "/modules/appointments/new", routeLabel: "Book an appointment" },
   { keywords: ["patient", "profile", "record"], response: "The Patients area lets you search records, open profiles and review visit history.", route: "/modules/patients", routeLabel: "Open Patients" },
-  { keywords: ["dashboard", "overview", "statistics", "beds", "collections"], response: "The dashboard shows today's key hospital activity and quick actions.", route: "/", routeLabel: "Open dashboard" },
-  { keywords: ["module", "laboratory", "pharmacy", "billing", "inventory"], response: "Patient Care and Maternity modules are interactive. Laboratory, Pharmacy, Billing and administration remain planned.", route: "/", routeLabel: "Explore navigation" },
+  { keywords: ["dashboard", "overview", "statistics", "beds", "collections"], response: "The dashboard shows today's key hospital activity and quick actions.", route: maternityDemoRoute, routeLabel: "Open dashboard" },
+  { keywords: ["module", "laboratory", "pharmacy", "billing", "inventory"], response: "Patient Care and Maternity modules are interactive. Laboratory, Pharmacy, Billing and administration remain planned.", route: maternityDemoRoute, routeLabel: "Explore navigation" },
   { keywords: ["feedback", "requirement", "question", "customize"], response: "You can record requirements and questions locally in this assistant. They are not sent to Enclecta." },
   { keywords: ["tour", "guide", "help"], response: "Use the guided tour to explore the dashboard, patients and appointments step by step." }
 ];

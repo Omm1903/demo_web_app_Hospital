@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { assistantQuickActions, contextHelp, findHelpTopic, tourCompletionText, tourSteps } from "../src/config/demo-experience";
+import { maternityDemoRoute } from "../src/config/specialties";
 
 test("tour steps cover linked patient and appointment routes in order", () => {
   assert.equal(new Set(tourSteps.map(step => step.id)).size, tourSteps.length);
   const context = { patientId: "P-9999", journeyId: "A-9999" };
-  assert.deepEqual(tourSteps.slice(0, 5).map(step => step.route(context)), ["/", "/modules/patients/new", "/modules/patients/P-9999", "/modules/appointments/new?patient=P-9999", "/modules/appointments"]);
+  assert.deepEqual(tourSteps.slice(0, 5).map(step => step.route(context)), [maternityDemoRoute, "/modules/patients/new", "/modules/patients/P-9999", "/modules/appointments/new?patient=P-9999", "/modules/appointments"]);
   assert.deepEqual(tourSteps.slice(5,9).map(step => step.actionStatus), ["Arrived", "Waiting", "In consultation", "Completed"]);
   assert.ok(["opd","consultation-notes","digital-prescription","pregnancy-registration","antenatal-visit","pregnancy-timeline","admission","beds","delivery","newborn","discharge"].every(id=>tourSteps.some(step=>step.id===id)));
   assert.ok(tourSteps.every(step => step.target.startsWith("[data-demo-tour=")));
@@ -21,4 +22,5 @@ test("assistant actions and matching stay focused on the demo", () => {
   assert.match(contextHelp("/modules/appointments"), /book visits/);
   assert.equal(findHelpTopic("How do I print prescriptions?")?.route, "/modules/opd");
   assert.equal(findHelpTopic("How do I see newborn records?")?.route, "/modules/newborn-care");
+  assert.equal(findHelpTopic("Show the dashboard")?.route, maternityDemoRoute);
 });

@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { usePathname, useRouter } from "next/navigation";
 import { Clipboard, HelpCircle, Send, X } from "lucide-react";
 import { assistantQuickActions, contextHelp, findHelpTopic } from "@/config/demo-experience";
+import { maternityDemoRoute } from "@/config/specialties";
 import { Button, Select } from "@/components/ui/primitives";
 
 const feedbackKey = "aarogya-demo-feedback-v1";
@@ -38,7 +39,7 @@ export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, 
     if (action.kind === "route" && action.route) { go(action.route); return; }
     if (action.kind === "feedback") { onViewChange("feedback"); return; }
     setReply("Patient Care, OPD, IPD and Maternity Care are interactive. Laboratory, Pharmacy, Billing and administration are marked as coming soon.");
-    setReplyRoute({ label: "Open dashboard", route: "/" });
+    setReplyRoute({ label: "Open dashboard", route: maternityDemoRoute });
   };
   const answer = (event: React.FormEvent) => {
     event.preventDefault();

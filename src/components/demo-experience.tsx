@@ -23,6 +23,7 @@ export function useDemoTour() { const value = useContext(TourContextValue); if (
 export function DemoExperienceProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const inDemo = pathname !== "/";
   const { data, ready } = useDemo();
   const [hydrated, setHydrated] = useState(false);
   const [welcome, setWelcome] = useState(false);
@@ -44,6 +45,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
     return () => window.clearTimeout(timer);
   }, []);
   useEffect(() => { if (hydrated) { try { localStorage.setItem(tourKey, JSON.stringify(tour)); } catch { /* Storage can be unavailable. */ } } }, [tour, hydrated]);
+  useEffect(() => { if (inDemo || tour.status !== "active") return; const timer = window.setTimeout(() => setTour(current => ({ ...current, status: "paused" })), 0); return () => window.clearTimeout(timer); }, [inDemo, tour.status]);
   const dismissWelcome = () => { setWelcome(false); try { localStorage.setItem(welcomeKey, "seen"); } catch { /* Storage can be unavailable. */ } };
   const pickJourney = (patientId: string) => data.appointments.find(a => a.patientId === patientId && a.status === "Scheduled")?.id ?? data.appointments.find(a => a.status === "Scheduled")?.id ?? null;
   const openStep = (index: number, base = tour) => {
@@ -123,7 +125,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
   } : { top: 12, left: 12 };
   return <TourContextValue.Provider value={{ journeyId: tour.status === "active" ? tour.journeyId : null, active: tour.status === "active", onAppointmentAdvanced }}>
     {children}
-    {hydrated && <>
+    {hydrated && inDemo && <>
       <Modal open={welcome} onOpenChange={open => { if (!open) dismissWelcome(); }} title="Welcome to Your Hospital Management System Demo" description="Explore how this system simplifies your hospital's daily operations.">
         <div className="demo-welcome-brand"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} unoptimized priority /></div>
         <p className="demo-welcome-notice">All records and hospital information in this demo are fictional.</p>
