@@ -7,15 +7,15 @@ import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Button, Modal } from "@/components/ui/primitives";
 import { DemoAssistant } from "@/components/demo-assistant";
 import { hospital } from "@/config/hospital";
-import { tourCompletionText, tourSteps, type TourContext } from "@/config/demo-experience";
+import { ownerTourSteps, tourCompletionText, tourSteps, type TourContext } from "@/config/demo-experience";
 import { useDemo } from "@/lib/demo-store";
 import type { AppointmentStatus } from "@/lib/types";
 
 const welcomeKey = "aarogya-demo-welcome-v1";
 const tourKey = "aarogya-guided-tour-v1";
 type TourStatus = "idle" | "active" | "paused" | "completed";
-type TourState = TourContext & { status: TourStatus; index: number };
-const initialTour: TourState = { status: "idle", index: 0, patientId: "P-1046", journeyId: null };
+type TourState = TourContext & { status: TourStatus; index: number; mode: "core" | "owner" };
+const initialTour: TourState = { status: "idle", index: 0, patientId: "P-1046", journeyId: null, mode: "core" };
 type TourApi = { journeyId: string | null; active: boolean; onAppointmentAdvanced: (id: string, status: AppointmentStatus) => void };
 const TourContextValue = createContext<TourApi | null>(null);
 export function useDemoTour() { const value = useContext(TourContextValue); if (!value) throw new Error("DemoExperienceProvider is missing"); return value; }
@@ -24,10 +24,11 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
   const router = useRouter();
   const pathname = usePathname();
   const inDemo = pathname !== "/";
-  const { data, ready } = useDemo();
+  const { data, ready, setRole } = useDemo();
   const [hydrated, setHydrated] = useState(false);
   const [welcome, setWelcome] = useState(false);
   const [tour, setTour] = useState<TourState>(initialTour);
+  const steps = tour.mode === "owner" ? ownerTourSteps : tourSteps;
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantView, setAssistantView] = useState<"help" | "feedback">("help");
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
@@ -38,7 +39,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
       try {
         setWelcome(localStorage.getItem(welcomeKey) !== "seen");
         const stored = JSON.parse(localStorage.getItem(tourKey) || "null");
-        if (stored && typeof stored.index === "number" && stored.index >= 0 && stored.index < tourSteps.length && typeof stored.patientId === "string" && ["active", "paused", "completed"].includes(stored.status)) setTour({ ...stored, status: stored.status === "active" ? "paused" : stored.status });
+        if (stored && typeof stored.index === "number" && stored.index >= 0 && stored.index < (stored.mode === "owner" ? ownerTourSteps.length : tourSteps.length) && typeof stored.patientId === "string" && ["active", "paused", "completed"].includes(stored.status)) setTour({ ...stored, mode: stored.mode === "owner" ? "owner" : "core", status: stored.status === "active" ? "paused" : stored.status });
       } catch { setWelcome(true); }
       setHydrated(true);
     }, 0);
@@ -49,26 +50,28 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
   const dismissWelcome = () => { setWelcome(false); try { localStorage.setItem(welcomeKey, "seen"); } catch { /* Storage can be unavailable. */ } };
   const pickJourney = (patientId: string) => data.appointments.find(a => a.patientId === patientId && a.status === "Scheduled")?.id ?? data.appointments.find(a => a.status === "Scheduled")?.id ?? null;
   const openStep = (index: number, base = tour) => {
-    if (index >= tourSteps.length) { setTour({ ...base, status: "completed", index: tourSteps.length - 1 }); return; }
-    const journeyId = index >= 5 && !base.journeyId ? pickJourney(base.patientId) : base.journeyId;
+    const currentSteps = base.mode === "owner" ? ownerTourSteps : tourSteps;
+    if (index >= currentSteps.length) { setTour({ ...base, status: "completed", index: currentSteps.length - 1 }); return; }
+    const journeyId = base.mode === "core" && index >= 5 && !base.journeyId ? pickJourney(base.patientId) : base.journeyId;
     const next = { ...base, index, journeyId, status: "active" as const };
     setTour(next);
     setTourNotice("");
-    const route = tourSteps[index].route(next);
+    const route = currentSteps[index].route(next);
     if (pathname !== route.split("?")[0]) router.push(route);
   };
-  const start = (restart = false) => {
+  const start = (restart = false, mode: "core" | "owner" = "core") => {
     dismissWelcome(); setAssistantOpen(false);
     if (!restart && tour.status === "paused") { openStep(tour.index); return; }
-    openStep(0, { ...initialTour, patientId: data.appointments.find(a => a.status === "Scheduled")?.patientId ?? data.patients[0]?.id ?? "P-1046" });
+    if (mode === "owner" && data.role !== "Administrator") setRole("Administrator");
+    openStep(0, { ...initialTour, mode, patientId: data.appointments.find(a => a.status === "Scheduled")?.patientId ?? data.patients[0]?.id ?? "P-1046" });
   };
   const onAppointmentAdvanced = (id: string, status: AppointmentStatus) => {
-    const step = tourSteps[tour.index];
+    const step = steps[tour.index];
     if (tour.status === "active" && id === tour.journeyId && step.actionStatus === status) openStep(tour.index + 1);
   };
   // A saved patient or appointment moves the tour forward without intercepting the form.
   useEffect(() => {
-    if (!ready || tour.status !== "active") return;
+    if (!ready || tour.status !== "active" || tour.mode !== "core") return;
     if (tour.index === 1 && /^\/modules\/patients\/[^/]+$/.test(pathname)) {
       const patientId = pathname.split("/").at(-1)!;
       const timer = window.setTimeout(() => openStep(2, { ...tour, patientId }), 0);
@@ -91,7 +94,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [tour.status]);
-  const step = tourSteps[tour.index];
+  const step = steps[tour.index];
   const expectedPath = step.route(tour).split("?")[0];
   const onScreen = pathname === expectedPath;
   useEffect(() => {
@@ -134,18 +137,18 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
       {tour.status === "active" && !welcome && <div className="demo-tour-layer">
         {targetRect && onScreen && <div className="demo-tour-highlight" aria-hidden="true" style={{ top: Math.max(4, targetRect.top - 6), left: Math.max(4, targetRect.left - 6), width: Math.min(window.innerWidth - 8, targetRect.width + 12), height: targetRect.height + 12 }} />}
         <section className="demo-tour-tooltip" style={tooltipStyle} aria-label={`Guided tour: ${step.title}`} aria-live="polite">
-          <div className="demo-tour-progress"><span>Step {tour.index + 1} of {tourSteps.length}</span><button onClick={() => setTour(current => ({ ...current, status: "paused" }))}>Pause tour</button></div>
-          <div className="demo-tour-track"><span style={{ width: `${(tour.index + 1) / tourSteps.length * 100}%` }}/></div>
+          <div className="demo-tour-progress"><span>Step {tour.index + 1} of {steps.length}</span><button onClick={() => setTour(current => ({ ...current, status: "paused" }))}>Pause tour</button></div>
+          <div className="demo-tour-track"><span style={{ width: `${(tour.index + 1) / steps.length * 100}%` }}/></div>
           <h2>{step.title}</h2><p>{step.description}</p>
           {!onScreen ? <Button variant="secondary" size="small" onClick={() => router.push(step.route(tour))}>Open this screen</Button> : !targetFound ? <p className="demo-tour-hint">This item is unavailable right now. You can continue.</p> : null}
           {tourNotice && <p className="demo-tour-hint" role="status">{tourNotice}</p>}
-          <div className="demo-tour-controls"><Button variant="ghost" onClick={() => tour.index > 0 ? openStep(tour.index - 1) : setTour(current => ({ ...current, status: "paused" }))}><ArrowLeft size={16}/>{tour.index ? "Back" : "Skip tour"}</Button><Button variant="secondary" onClick={skipStep}>Skip step</Button><Button onClick={next}>{tour.index === tourSteps.length - 1 ? "Finish" : "Next"}<ArrowRight size={16}/></Button></div>
+          <div className="demo-tour-controls"><Button variant="ghost" onClick={() => tour.index > 0 ? openStep(tour.index - 1) : setTour(current => ({ ...current, status: "paused" }))}><ArrowLeft size={16}/>{tour.index ? "Back" : "Skip tour"}</Button><Button variant="secondary" onClick={skipStep}>Skip step</Button><Button onClick={next}>{tour.index === steps.length - 1 ? "Finish" : "Next"}<ArrowRight size={16}/></Button></div>
         </section>
       </div>}
       <Modal open={tour.status === "completed"} onOpenChange={open => { if (!open) setTour(current => ({ ...current, status: "idle" })); }} title="Tour complete" description={tourCompletionText}>
         <div className="demo-welcome-actions"><Button onClick={() => setTour(current => ({ ...current, status: "idle" }))}>Continue Exploring</Button><Button variant="secondary" onClick={() => { setTour(current => ({ ...current, status: "idle" })); share(); }}>Share Requirements</Button></div>
       </Modal>
-      <DemoAssistant open={assistantOpen} onOpenChange={setAssistantOpen} view={assistantView} onViewChange={setAssistantView} onTour={() => start()} onRestart={() => start(true)} canResume={tour.status === "paused"} hidden={welcome || tour.status === "active" || tour.status === "completed"}/>
+      <DemoAssistant open={assistantOpen} onOpenChange={setAssistantOpen} view={assistantView} onViewChange={setAssistantView} onTour={() => start()} onOwnerTour={() => start(true, "owner")} onRestart={() => start(true)} canResume={tour.status === "paused"} hidden={welcome || tour.status === "active" || tour.status === "completed"}/>
       {tour.status === "paused" && !welcome && !assistantOpen && <Button variant="secondary" className="demo-tour-resume" onClick={() => start()}><RotateCcw size={16}/>Resume tour</Button>}
     </>}
   </TourContextValue.Provider>;

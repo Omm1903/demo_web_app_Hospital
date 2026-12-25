@@ -1,4 +1,4 @@
-import { activity, nextId, wardCapacity } from "@/lib/demo-service";
+import { activity, nextId } from "@/lib/demo-service";
 import { advanceAppointmentRecord } from "@/lib/operations";
 import type { Admission, AntenatalVisit, Consultation, Delivery, DemoData, GynaecologyRecord, Newborn, PostnatalRecord, Pregnancy } from "@/lib/types";
 
@@ -6,9 +6,10 @@ const requirePatient = (data: DemoData, id: string) => { if (!data.patients.some
 const requireAdmission = (data: DemoData, id: string) => { const admission = data.admissions.find(a => a.id === id); if (!admission) throw new Error("Admission not found."); return admission; };
 const active = (admission: Admission) => admission.status !== "Discharged";
 const bedIsFree = (data: DemoData, ward: string, bed: string, excludeId?: string) => !data.admissions.some(a => a.id !== excludeId && active(a) && a.ward === ward && a.bed === bed);
-export function availableBeds(data: DemoData, ward: keyof typeof wardCapacity, excludeId?: string) {
-  const prefix = ward === "Maternity" ? "M" : ward === "Gynaecology" ? "G" : "P";
-  return Array.from({ length: wardCapacity[ward] }, (_, index) => `${prefix}-${String(index + 1).padStart(2, "0")}`).filter(bed => bedIsFree(data, ward, bed, excludeId));
+export const bedPrefix = (ward: string) => ward === "Maternity" ? "M" : ward === "Gynaecology" ? "G" : ward === "Postnatal" ? "P" : ward.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
+export function availableBeds(data: DemoData, ward: string, excludeId?: string) {
+  const capacity = data.settings.wardCapacity[ward] ?? 0;
+  return Array.from({ length: capacity }, (_, index) => `${bedPrefix(ward)}-${String(index + 1).padStart(2, "0")}`).filter(bed => bedIsFree(data, ward, bed, excludeId));
 }
 
 export function startConsultationRecord(data: DemoData, appointmentId: string) {
@@ -28,7 +29,7 @@ export function saveConsultationRecord(data: DemoData, id: string, changes: Pick
   const consultations = data.consultations.map(c => c.id === id ? { ...c, ...changes, status: complete ? "Completed" as const : "Draft" as const, completedAt: complete ? new Date().toISOString() : undefined } : c);
   const appointment = data.appointments.find(a => a.id === current.appointmentId);
   const appointments = complete && appointment?.status !== "Completed" ? advanceAppointmentRecord(data, current.appointmentId, "Completed").appointments : data.appointments;
-  const requests = complete ? changes.labRequests.split(/[\n,]+/).map(x => x.trim()).filter(Boolean).map(test => ({ id: nextId("L"), patientId: current.patientId, test, status: "Pending" as const, consultationId: id, requestedAt: new Date().toISOString() })) : [];
+  const requests = complete ? changes.labRequests.split(/[\n,]+/).map(x => x.trim()).filter(Boolean).map(test => ({ id: nextId("L"), patientId: current.patientId, test, status: "Requested" as const, consultationId: id, requestedAt: new Date().toISOString(), testId: data.labTests.find(item => item.name.toLowerCase() === test.toLowerCase())?.id, price: data.labTests.find(item => item.name.toLowerCase() === test.toLowerCase())?.price })) : [];
   return { ...data, consultations, appointments, labReports: [...requests, ...data.labReports], activities: complete ? [activity(`Consultation completed for ${current.patientId}`, "consultation"), ...data.activities] : data.activities } satisfies DemoData;
 }
 export function saveGynaecologyRecord(data: DemoData, consultationId: string, changes: Omit<GynaecologyRecord, "id" | "consultationId" | "patientId">) {
@@ -56,7 +57,7 @@ export function addAntenatalVisitRecord(data: DemoData, pregnancyId: string, inp
 export function admitPatientRecord(data: DemoData, input: Pick<Admission, "patientId" | "ward" | "bed" | "doctor" | "reason" | "expectedDelivery">) {
   requirePatient(data, input.patientId);
   if (data.admissions.some(a => a.patientId === input.patientId && active(a))) throw new Error("This patient already has an active admission.");
-  if (!Object.keys(wardCapacity).includes(input.ward) || !availableBeds(data, input.ward as keyof typeof wardCapacity).includes(input.bed)) throw new Error("Select an available bed.");
+  if (!Object.keys(data.settings.wardCapacity).includes(input.ward) || !availableBeds(data, input.ward).includes(input.bed)) throw new Error("Select an available bed.");
   if (!input.doctor || !input.reason?.trim()) throw new Error("Enter the assigned doctor and admission reason.");
   const admission: Admission = { ...input, id: nextId("IP"), admittedAt: new Date().toISOString(), status: "Active" };
   return { admission, data: { ...data, admissions: [admission, ...data.admissions], activities: [activity(`${input.patientId} admitted to ${input.ward}`, "admission"), ...data.activities] } satisfies DemoData };
@@ -64,7 +65,7 @@ export function admitPatientRecord(data: DemoData, input: Pick<Admission, "patie
 export function updateAdmissionRecord(data: DemoData, id: string, changes: Partial<Pick<Admission, "ward" | "bed" | "doctor" | "reason" | "observations" | "nursingNotes" | "status" | "dischargeSummary" | "followUpDate">>) {
   const current = requireAdmission(data, id); if (!active(current)) throw new Error("This admission is already discharged.");
   const ward = changes.ward ?? current.ward, bed = changes.bed ?? current.bed;
-  if (!Object.keys(wardCapacity).includes(ward) || !availableBeds(data, ward as keyof typeof wardCapacity, id).includes(bed)) throw new Error("Select an available bed in this ward.");
+  if (!Object.keys(data.settings.wardCapacity).includes(ward) || !availableBeds(data, ward, id).includes(bed)) throw new Error("Select an available bed in this ward.");
   if (changes.status === "Discharged" && !changes.dischargeSummary?.trim()) throw new Error("Enter a discharge summary.");
   const transfer = ward !== current.ward || bed !== current.bed ? { fromWard: current.ward, fromBed: current.bed, toWard: ward, toBed: bed, at: new Date().toISOString() } : null;
   return { ...data, admissions: data.admissions.map(a => a.id === id ? { ...a, ...changes, transfers: transfer ? [...(a.transfers ?? []), transfer] : a.transfers, dischargeAt: changes.status === "Discharged" ? new Date().toISOString() : a.dischargeAt } : a), activities: changes.status === "Discharged" ? [activity(`${current.patientId} discharged`, "admission"), ...data.activities] : data.activities } satisfies DemoData;

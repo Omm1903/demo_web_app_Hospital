@@ -32,14 +32,34 @@ export const tourSteps: TourStep[] = [
   { id: "beds", title: "Bed management", description: "See occupied and available beds by ward.", route: () => "/modules/ipd", target: '[data-demo-tour="bed-management"]' },
   { id: "delivery", title: "Delivery documentation", description: "Record doctor-entered delivery details for an admitted patient.", route: () => "/clinical/delivery/IP-301", target: '[data-demo-tour="delivery-form"]' },
   { id: "newborn", title: "Newborn registration", description: "Create linked newborn profiles after a delivery.", route: () => "/clinical/delivery/IP-304", target: '[data-demo-tour="newborn-registration"]' },
-  { id: "discharge", title: "Discharge workflow", description: "Record the discharge summary and follow-up, then release the bed.", route: () => "/clinical/admission/IP-301", target: '[data-demo-tour="discharge-workflow"]' }
+  { id: "discharge", title: "Discharge workflow", description: "Record the discharge summary and follow-up, then release the bed.", route: () => "/clinical/admission/IP-301", target: '[data-demo-tour="discharge-workflow"]' },
+  { id: "laboratory", title: "Laboratory requests", description: "Request a test for a patient and follow it through collection and reporting.", route: () => "/modules/laboratory", target: '[data-demo-tour="lab-request"]' },
+  { id: "lab-processing", title: "Test processing", description: "Update the sample and enter a result recorded by the care team.", route: () => "/modules/laboratory", target: '[data-demo-tour="lab-processing"]' },
+  { id: "pharmacy", title: "Prescription dispensing", description: "Choose a doctor-recorded prescription and an in-stock batch.", route: () => "/modules/pharmacy", target: '[data-demo-tour="pharmacy-dispense"]' },
+  { id: "inventory", title: "Inventory", description: "Receive stock and review movements by item and batch.", route: () => "/modules/inventory", target: '[data-demo-tour="inventory-movement"]' },
+  { id: "billing", title: "Patient billing", description: "Select recorded services and prepare a patient invoice.", route: () => "/modules/billing-payments", target: '[data-demo-tour="patient-billing"]' },
+  { id: "payments", title: "Payments", description: "Open an invoice to record a simulated payment and print a receipt.", route: () => "/modules/billing-payments", target: '[data-demo-tour="invoice-management"]' },
+  { id: "reports", title: "Financial reports", description: "Compare billed revenue, collections, expenses and outstanding balances.", route: () => "/modules/reports-analytics", target: '[data-demo-tour="financial-reports"]' },
+  { id: "doctor-schedules", title: "Doctor schedules", description: "Edit working hours, leave and consultation fees used for booking.", route: () => "/modules/doctors-staff", target: '[data-demo-tour="doctor-scheduling"]' },
+  { id: "staff", title: "Staff management", description: "Review shifts, staff profiles and attendance.", route: () => "/modules/doctors-staff", target: '[data-demo-tour="staff-management"]' },
+  { id: "roles", title: "Role switching", description: "Preview the hospital workspace for different demo roles.", route: () => "/modules/roles-permissions", target: '[data-demo-tour="role-switching"]' },
+  { id: "settings", title: "Hospital settings", description: "Customize hospital details while Enclecta branding stays in place.", route: () => "/modules/settings", target: '[data-demo-tour="hospital-settings"]' }
+];
+export const ownerTourSteps: TourStep[] = [
+  { id: "owner-overview", title: "Hospital overview", description: "See current visits, beds, collections and activity.", route: () => maternityDemoRoute, target: '[data-demo-tour="dashboard-overview"]' },
+  { id: "owner-billing", title: "Patient billing", description: "Review recorded services and outstanding invoices.", route: () => "/modules/billing-payments", target: '[data-demo-tour="billing-overview"]' },
+  { id: "owner-reports", title: "Financial visibility", description: "Compare billed revenue, collections and recorded expenses.", route: () => "/modules/reports-analytics", target: '[data-demo-tour="financial-reports"]' },
+  { id: "owner-inventory", title: "Stock visibility", description: "Check low-stock items, purchases and stock movement.", route: () => "/modules/inventory", target: '[data-demo-tour="inventory-overview"]' },
+  { id: "owner-staff", title: "People and schedules", description: "Review doctor availability, staff shifts and attendance.", route: () => "/modules/doctors-staff", target: '[data-demo-tour="doctors-staff-overview"]' },
+  { id: "owner-settings", title: "Hospital administration", description: "Manage the hospital's demo identity and preferences.", route: () => "/modules/settings", target: '[data-demo-tour="hospital-settings"]' }
 ];
 
 export const tourCompletionText = "You've explored the core hospital workflows. This system can be customized to suit your hospital's requirements.";
 
-export type AssistantAction = { id: string; label: string; kind: "tour" | "route" | "modules" | "feedback" | "restart"; route?: string };
+export type AssistantAction = { id: string; label: string; kind: "tour" | "owner-tour" | "route" | "modules" | "feedback" | "restart"; route?: string };
 export const assistantQuickActions: AssistantAction[] = [
   { id: "guide", label: "Guide me through the system", kind: "tour" },
+  { id: "owner", label: "Hospital owner tour", kind: "owner-tour" },
   { id: "register", label: "Register a patient", kind: "route", route: "/modules/patients/new" },
   { id: "book", label: "Book an appointment", kind: "route", route: "/modules/appointments/new" },
   { id: "modules", label: "Explore available modules", kind: "modules" },
@@ -58,10 +78,18 @@ export const helpTopics: HelpTopic[] = [
   { keywords: ["labour", "delivery", "birth"], response: "The Labour Room links delivery records to maternal admissions and newborn profiles.", route: "/modules/labour-room", routeLabel: "Open Labour Room" },
   { keywords: ["newborn", "baby", "vaccination", "feeding"], response: "Newborn Care shows profiles linked to maternal admissions and recorded follow-ups.", route: "/modules/newborn-care", routeLabel: "Open Newborn Care" },
   { keywords: ["postnatal", "maternal recovery"], response: "Postnatal Care stores recovery and nursing observations after delivery.", route: "/modules/postnatal-care", routeLabel: "Open Postnatal Care" },
+  { keywords: ["lab", "test", "sample", "report result"], response: "Laboratory tracks requests, samples, manual results and patient report history.", route: "/modules/laboratory", routeLabel: "Open Laboratory" },
+  { keywords: ["pharmacy", "dispense", "medicine stock"], response: "Pharmacy dispenses doctor-recorded prescriptions from available inventory batches and records charges.", route: "/modules/pharmacy", routeLabel: "Open Pharmacy" },
+  { keywords: ["inventory", "stock", "supplier", "purchase"], response: "Inventory tracks item batches, suppliers, stock movements and low-stock alerts.", route: "/modules/inventory", routeLabel: "Open Inventory" },
+  { keywords: ["bill", "invoice", "payment", "refund", "insurance"], response: "Billing brings recorded services into patient invoices and tracks simulated payments, refunds and insurance cases.", route: "/modules/billing-payments", routeLabel: "Open Billing" },
+  { keywords: ["finance", "revenue", "expense", "report", "analytics"], response: "Reports separate billed revenue from collections and let you filter, print or export demo activity.", route: "/modules/reports-analytics", routeLabel: "Open Reports" },
+  { keywords: ["staff", "shift", "attendance", "doctor schedule", "leave"], response: "Doctors & Staff manages schedules, leave, staff shifts and attendance.", route: "/modules/doctors-staff", routeLabel: "Open Doctors & Staff" },
+  { keywords: ["role", "permission", "owner tour"], response: "Switch demo roles to preview relevant navigation and actions. These are frontend restrictions only.", route: "/modules/roles-permissions", routeLabel: "Open Roles" },
+  { keywords: ["setting", "hospital name", "branding", "logo"], response: "Hospital settings can be customized locally. The official Enclecta logo stays separate.", route: "/modules/settings", routeLabel: "Open Settings" },
   { keywords: ["book", "appointment", "schedule", "doctor", "slot"], response: "Choose a patient, doctor and available time to book an appointment.", route: "/modules/appointments/new", routeLabel: "Book an appointment" },
   { keywords: ["patient", "profile", "record"], response: "The Patients area lets you search records, open profiles and review visit history.", route: "/modules/patients", routeLabel: "Open Patients" },
   { keywords: ["dashboard", "overview", "statistics", "beds", "collections"], response: "The dashboard shows today's key hospital activity and quick actions.", route: maternityDemoRoute, routeLabel: "Open dashboard" },
-  { keywords: ["module", "laboratory", "pharmacy", "billing", "inventory"], response: "Patient Care and Maternity modules are interactive. Laboratory, Pharmacy, Billing and administration remain planned.", route: maternityDemoRoute, routeLabel: "Explore navigation" },
+  { keywords: ["module"], response: "Patient care, maternity, hospital services, finance and administration modules are interactive.", route: maternityDemoRoute, routeLabel: "Explore navigation" },
   { keywords: ["feedback", "requirement", "question", "customize"], response: "You can record requirements and questions locally in this assistant. They are not sent to Enclecta." },
   { keywords: ["tour", "guide", "help"], response: "Use the guided tour to explore the dashboard, patients and appointments step by step." }
 ];
@@ -72,6 +100,14 @@ export function findHelpTopic(input: string): HelpTopic | null {
 }
 
 export function contextHelp(pathname: string) {
+  if (pathname.startsWith("/modules/laboratory")) return "Request tests, record samples and enter manual laboratory results here.";
+  if (pathname.startsWith("/modules/pharmacy")) return "Dispense recorded prescriptions from available stock batches here.";
+  if (pathname.startsWith("/modules/inventory")) return "Receive and adjust stock, review suppliers and check low-stock items here.";
+  if (pathname.startsWith("/modules/billing-payments")) return "Prepare patient bills and record simulated payments, insurance and expenses here.";
+  if (pathname.startsWith("/modules/reports-analytics")) return "Filter, print or export hospital and financial reports here.";
+  if (pathname.startsWith("/modules/doctors-staff")) return "Manage doctor availability, staff profiles, shifts and attendance here.";
+  if (pathname.startsWith("/modules/roles-permissions")) return "Switch simulated roles to preview relevant navigation and actions.";
+  if (pathname.startsWith("/modules/settings")) return "Customize hospital details and demo preferences here.";
   if (pathname.startsWith("/modules/opd") || pathname.startsWith("/clinical/consultation")) return "Here you can start or resume a consultation, enter medicines and print a demo prescription.";
   if (pathname.startsWith("/modules/antenatal-care") || pathname.startsWith("/clinical/pregnancy")) return "Here you can register a pregnancy, record antenatal visits and review follow-ups.";
   if (pathname.startsWith("/modules/ipd") || pathname.startsWith("/clinical/admission")) return "Here you can admit patients, manage beds and record discharges.";

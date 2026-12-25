@@ -11,9 +11,9 @@ import { Button, Select } from "@/components/ui/primitives";
 const feedbackKey = "aarogya-demo-feedback-v1";
 type Feedback = { kind: string; text: string; savedAt: string };
 
-export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, onRestart, canResume, hidden }: {
+export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, onOwnerTour, onRestart, canResume, hidden }: {
   open: boolean; onOpenChange: (open: boolean) => void; view: "help" | "feedback"; onViewChange: (view: "help" | "feedback") => void;
-  onTour: () => void; onRestart: () => void; canResume: boolean; hidden: boolean;
+  onTour: () => void; onOwnerTour: () => void; onRestart: () => void; canResume: boolean; hidden: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -35,10 +35,11 @@ export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, 
     const action = assistantQuickActions.find(item => item.id === id);
     if (!action) return;
     if (action.kind === "tour") { onOpenChange(false); onTour(); return; }
+    if (action.kind === "owner-tour") { onOpenChange(false); onOwnerTour(); return; }
     if (action.kind === "restart") { onOpenChange(false); onRestart(); return; }
     if (action.kind === "route" && action.route) { go(action.route); return; }
     if (action.kind === "feedback") { onViewChange("feedback"); return; }
-    setReply("Patient Care, OPD, IPD and Maternity Care are interactive. Laboratory, Pharmacy, Billing and administration are marked as coming soon.");
+    setReply("Patient Care, Maternity, Laboratory, Pharmacy, Inventory, Finance and Administration are interactive in this demo.");
     setReplyRoute({ label: "Open dashboard", route: maternityDemoRoute });
   };
   const answer = (event: React.FormEvent) => {
@@ -64,8 +65,8 @@ export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, 
     {!hidden && <Button className="demo-assistant-trigger" onClick={() => { onViewChange("help"); onOpenChange(true); }} aria-label="Open Enclecta Demo Assistant"><HelpCircle size={20}/><span>Demo Assistant</span></Button>}
     <Dialog.Root open={open} onOpenChange={onOpenChange}><Dialog.Portal>
       <Dialog.Overlay className="demo-assistant-overlay" />
-      <Dialog.Content className="demo-assistant-sheet" aria-describedby="assistant-description">
-        <header className="demo-assistant-header"><div><Dialog.Title>Enclecta Demo Assistant</Dialog.Title><Dialog.Description id="assistant-description">Explore the fictional hospital demo</Dialog.Description></div><Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close assistant"><X size={20}/></Button></Dialog.Close></header>
+      <Dialog.Content className="demo-assistant-sheet">
+        <header className="demo-assistant-header"><div><Dialog.Title>Enclecta Demo Assistant</Dialog.Title><Dialog.Description>Explore the fictional hospital demo</Dialog.Description></div><Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close assistant"><X size={20}/></Button></Dialog.Close></header>
         <div className="demo-assistant-body">
           {view === "help" ? <>
             <p className="demo-assistant-greeting">Hello! How can I help you explore this hospital management system?</p>

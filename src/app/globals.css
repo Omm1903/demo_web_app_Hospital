@@ -288,3 +288,50 @@ body, .app-frame { min-width:320px; }
 @media(max-width:760px) { .specialty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.specialty-hero { padding:38px 0 34px; } }
 @media(max-width:520px) { .specialty-container { padding:0 16px; }.specialty-header { min-height:78px; }.specialty-brand { gap:3px; font-size:14px; }.specialty-brand img { width:130px; height:51px; }.specialty-hero { padding:31px 0 31px; }.specialty-hero h1 { font-size:36px; letter-spacing:-1.2px; }.specialty-hero > p:last-child { font-size:16px; }.specialty-section-head h2 { font-size:22px; }.specialty-grid { grid-template-columns:1fr; gap:10px; }.specialty-card { min-height:166px; padding:17px; }.specialty-card .specialty-status { top:18px; right:16px; }.specialty-name { margin-top:12px; }.specialty-card-action { padding-top:11px; }.specialty-modal { inset:auto 0 0; width:100%; max-height:82dvh; transform:none; padding:22px 18px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }.specialty-modal-actions { flex-direction:column; }.specialty-modal-actions > * { width:100%; min-width:0; } }
 @media(max-width:360px) { .specialty-brand span { max-width:118px; line-height:1.25; }.specialty-card { min-height:176px; }.specialty-hero h1 { font-size:33px; } }
+
+/* Hospital services, finance and administration */
+.phase-note { margin:0; color:#617987; font-size:14px; line-height:1.5; }
+.phase-subheading { margin:24px 0 12px; color:#173B54; font-size:16px; font-weight:750; }
+.phase-extra-form { margin-top:18px; }
+.phase-price-input { width:105px; min-width:95px; }
+.phase-inline-form { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; }
+.phase-inline-form input { min-width:90px; max-width:220px; flex:1; }
+.phase-inline-form button { flex:none; }
+.phase-inline-details { width:100%; color:#168B89; font-size:14px; }
+.phase-inline-details summary { width:max-content; min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700; }
+.phase-charge-select { display:flex; align-items:flex-start; gap:10px; min-height:44px; cursor:pointer; }
+.phase-charge-select input { width:19px; height:19px; margin-top:2px; accent-color:#168B89; flex:none; }
+.phase-charge-select > span { display:flex; flex-direction:column; gap:3px; }
+.phase-charge-select small { color:#617987; font-size:14px; }
+.phase-document-lines { display:grid; gap:7px; margin:12px 0; padding:10px 0; border-block:1px solid #DDE7EA; }
+.phase-document-lines > div,.phase-document-totals > div { display:flex; justify-content:space-between; gap:15px; }
+.phase-document-totals { display:grid; gap:7px; margin-left:auto; max-width:300px; }
+.phase-document-totals > div:last-child { padding-top:7px; border-top:1px solid #DDE7EA; }
+.phase-bars { display:grid; gap:10px; margin:18px 0 22px; }
+.phase-bars > div { display:grid; grid-template-columns:minmax(90px,170px) minmax(0,1fr) minmax(45px,auto); align-items:center; gap:12px; font-size:14px; }
+.phase-bars > div > div { height:11px; border-radius:99px; background:#EAF0F1; overflow:hidden; }
+.phase-bars i { display:block; height:100%; border-radius:99px; background:#168B89; }
+.phase-bars strong { text-align:right; }
+.phase-report-table { overflow-x:auto; }
+.phase-report-table table { width:100%; border-collapse:collapse; color:#173B54; font-size:14px; }
+.phase-report-table th,.phase-report-table td { padding:10px 8px; border-bottom:1px solid #E2E9ED; text-align:left; vertical-align:top; }
+.phase-report-table th { color:#536F7E; font-weight:750; }
+.phase-day-fieldset { display:flex; flex-wrap:wrap; gap:6px 14px; border:1px solid #DDE7EA; border-radius:12px; padding:10px 14px 14px; }
+.phase-day-fieldset legend { padding:0 5px; color:#173B54; font-size:14px; font-weight:700; }
+.phase-day-fieldset label { display:flex; align-items:center; gap:7px; min-height:44px; color:#173B54; font-size:14px; }
+.phase-day-fieldset input { width:18px; height:18px; accent-color:#168B89; }
+.phase-role-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+.phase-role-card { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-height:150px; padding:16px; border:1px solid #DDE7EA; border-radius:13px; color:#173B54; background:white; text-align:left; cursor:pointer; }
+.phase-role-card:hover,.phase-role-card:focus-visible,.phase-role-active { border-color:#168B89; background:#F4FAF8; }
+.phase-role-card:focus-visible { outline:2px solid #168B89; outline-offset:2px; }
+.phase-role-card strong { font-size:16px; }
+.phase-role-card > span:nth-child(2) { color:#617987; font-size:14px; line-height:1.4; }
+.phase-module-links { display:flex; flex-wrap:wrap; gap:9px; }
+.phase-brand-preview { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:15px 0; border-bottom:1px solid #E2E9ED; font-size:14px; }
+.phase-brand-preview strong { width:100%; }
+.phase-brand-preview img { object-fit:contain; }
+.phase-logo-placeholder { display:grid; place-items:center; width:48px; height:48px; border-radius:12px; background:#168B89; color:white; font-size:20px; font-weight:800; }
+.phase-hospital-logo { width:44px; height:44px; border-radius:10px; object-fit:contain; background:white; }
+.profile-popover { max-height:min(75dvh,500px); overflow-y:auto; }
+@media(max-width:600px) { .phase-inline-form { width:100%; }.phase-inline-form input { max-width:none; min-width:100%; }.phase-inline-form button { width:100%; }.phase-price-input { width:110px!important; min-width:90px!important; }.phase-bars > div { grid-template-columns:minmax(65px,105px) minmax(0,1fr); gap:7px; }.phase-bars strong { grid-column:2; text-align:left; }.phase-report-table { overflow:visible; }.phase-report-table table,.phase-report-table tbody,.phase-report-table tr,.phase-report-table td { display:block; width:100%; }.phase-report-table thead { display:none; }.phase-report-table tr { padding:10px 0; border-bottom:1px solid #E2E9ED; }.phase-report-table td { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border:0; overflow-wrap:anywhere; }.phase-report-table td::before { content:attr(data-label); color:#617987; font-weight:700; flex:0 0 38%; }.phase-role-grid { grid-template-columns:1fr; } }
+@media print { .phase-report-table { overflow:visible; }.phase-report-table tr { break-inside:avoid; } }

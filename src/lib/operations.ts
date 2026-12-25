@@ -17,14 +17,14 @@ export function editPatientRecord(data: DemoData, id:string, changes:PatientInpu
 }
 export function bookAppointmentRecord(data: DemoData, input:AppointmentInput) {
   if(!data.patients.some(p=>p.id===input.patientId))throw new Error("Choose a registered patient.");
-  const error=bookingError(input,data.appointments); if(error)throw new Error(error);
+  const error=bookingError(input,data.appointments,undefined,data.doctors); if(error)throw new Error(error);
   const appointment:Appointment={...input,id:nextRecordId("A",data.appointments),status:"Scheduled"};
   return { appointment, data:{...data,appointments:[appointment,...data.appointments],activities:[activity(`Appointment booked for ${data.patients.find(p=>p.id===input.patientId)?.name ?? "patient"}`,"appointment"),...data.activities]} satisfies DemoData };
 }
 export function rescheduleAppointmentRecord(data:DemoData,id:string,changes:Omit<AppointmentInput,"patientId">) {
   const existing=data.appointments.find(a=>a.id===id);
   if(!existing || ["Completed","Cancelled","No show"].includes(existing.status))throw new Error("This appointment cannot be rescheduled.");
-  const error=bookingError(changes,data.appointments,id); if(error)throw new Error(error);
+  const error=bookingError(changes,data.appointments,id,data.doctors); if(error)throw new Error(error);
   return {...data,appointments:data.appointments.map(a=>a.id===id?{...a,...changes,status:"Scheduled" as const}:a),activities:[activity(`Appointment rescheduled for ${data.patients.find(p=>p.id===existing.patientId)?.name ?? "patient"}`,"appointment"),...data.activities]} satisfies DemoData;
 }
 export function advanceAppointmentRecord(data:DemoData,id:string,status:Appointment["status"]) {
