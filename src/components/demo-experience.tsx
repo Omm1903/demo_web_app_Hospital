@@ -1,0 +1,150 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { Button, Modal } from "@/components/ui/primitives";
+import { DemoAssistant } from "@/components/demo-assistant";
+import { hospital } from "@/config/hospital";
+import { tourCompletionText, tourSteps, type TourContext } from "@/config/demo-experience";
+import { useDemo } from "@/lib/demo-store";
+import type { AppointmentStatus } from "@/lib/types";
+
+const welcomeKey = "aarogya-demo-welcome-v1";
+const tourKey = "aarogya-guided-tour-v1";
+type TourStatus = "idle" | "active" | "paused" | "completed";
+type TourState = TourContext & { status: TourStatus; index: number };
+const initialTour: TourState = { status: "idle", index: 0, patientId: "P-1046", journeyId: null };
+type TourApi = { journeyId: string | null; active: boolean; onAppointmentAdvanced: (id: string, status: AppointmentStatus) => void };
+const TourContextValue = createContext<TourApi | null>(null);
+export function useDemoTour() { const value = useContext(TourContextValue); if (!value) throw new Error("DemoExperienceProvider is missing"); return value; }
+
+export function DemoExperienceProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { data, ready } = useDemo();
+  const [hydrated, setHydrated] = useState(false);
+  const [welcome, setWelcome] = useState(false);
+  const [tour, setTour] = useState<TourState>(initialTour);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [assistantView, setAssistantView] = useState<"help" | "feedback">("help");
+  const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
+  const [targetFound, setTargetFound] = useState(false);
+  const [tourNotice, setTourNotice] = useState("");
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        setWelcome(localStorage.getItem(welcomeKey) !== "seen");
+        const stored = JSON.parse(localStorage.getItem(tourKey) || "null");
+        if (stored && typeof stored.index === "number" && stored.index >= 0 && stored.index < tourSteps.length && typeof stored.patientId === "string" && ["active", "paused", "completed"].includes(stored.status)) setTour({ ...stored, status: stored.status === "active" ? "paused" : stored.status });
+      } catch { setWelcome(true); }
+      setHydrated(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => { if (hydrated) { try { localStorage.setItem(tourKey, JSON.stringify(tour)); } catch { /* Storage can be unavailable. */ } } }, [tour, hydrated]);
+  const dismissWelcome = () => { setWelcome(false); try { localStorage.setItem(welcomeKey, "seen"); } catch { /* Storage can be unavailable. */ } };
+  const pickJourney = (patientId: string) => data.appointments.find(a => a.patientId === patientId && a.status === "Scheduled")?.id ?? data.appointments.find(a => a.status === "Scheduled")?.id ?? null;
+  const openStep = (index: number, base = tour) => {
+    if (index >= tourSteps.length) { setTour({ ...base, status: "completed", index: tourSteps.length - 1 }); return; }
+    const journeyId = index >= 5 && !base.journeyId ? pickJourney(base.patientId) : base.journeyId;
+    const next = { ...base, index, journeyId, status: "active" as const };
+    setTour(next);
+    setTourNotice("");
+    const route = tourSteps[index].route(next);
+    if (pathname !== route.split("?")[0]) router.push(route);
+  };
+  const start = (restart = false) => {
+    dismissWelcome(); setAssistantOpen(false);
+    if (!restart && tour.status === "paused") { openStep(tour.index); return; }
+    openStep(0, { ...initialTour, patientId: data.appointments.find(a => a.status === "Scheduled")?.patientId ?? data.patients[0]?.id ?? "P-1046" });
+  };
+  const onAppointmentAdvanced = (id: string, status: AppointmentStatus) => {
+    const step = tourSteps[tour.index];
+    if (tour.status === "active" && id === tour.journeyId && step.actionStatus === status) openStep(tour.index + 1);
+  };
+  // A saved patient or appointment moves the tour forward without intercepting the form.
+  useEffect(() => {
+    if (!ready || tour.status !== "active") return;
+    if (tour.index === 1 && /^\/modules\/patients\/[^/]+$/.test(pathname)) {
+      const patientId = pathname.split("/").at(-1)!;
+      const timer = window.setTimeout(() => openStep(2, { ...tour, patientId }), 0);
+      return () => window.clearTimeout(timer);
+    }
+    if (tour.index === 2 && pathname === "/modules/appointments/new") {
+      const timer = window.setTimeout(() => openStep(3), 0);
+      return () => window.clearTimeout(timer);
+    }
+    if (tour.index === 3 && pathname === "/modules/appointments") {
+      const timer = window.setTimeout(() => openStep(4, { ...tour, journeyId: pickJourney(tour.patientId) }), 0);
+      return () => window.clearTimeout(timer);
+    }
+  // Only route changes should trigger this effect.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, ready]);
+  useEffect(() => {
+    if (tour.status !== "active") return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setTour(current => ({ ...current, status: "paused" })); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tour.status]);
+  const step = tourSteps[tour.index];
+  const expectedPath = step.route(tour).split("?")[0];
+  const onScreen = pathname === expectedPath;
+  useEffect(() => {
+    if (tour.status !== "active") return;
+    const locate = (scroll = false) => {
+      const element = onScreen ? document.querySelector(step.target) : null;
+      if (element && scroll) element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+      setTargetFound(!!element);
+      setTargetRect(element?.getBoundingClientRect() ?? null);
+    };
+    const timers = [0, 250, 750, 1500].map((delay, index) => window.setTimeout(() => locate(index === 1), delay));
+    const onMove = () => locate();
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
+    return () => { timers.forEach(window.clearTimeout); window.removeEventListener("scroll", onMove, true); window.removeEventListener("resize", onMove); };
+  }, [tour.status, tour.index, pathname, onScreen, step.target]);
+  const next = () => {
+    if (step.actionStatus && tour.journeyId) {
+      const appointment = data.appointments.find(a => a.id === tour.journeyId);
+      if (appointment && appointment.status !== step.actionStatus) {
+        setTourNotice("Use the highlighted appointment action to continue, or skip this step if it is unavailable."); return;
+      }
+    }
+    openStep(tour.index + 1);
+  };
+  const skipStep = () => openStep(tour.index + 1);
+  const share = () => { setAssistantView("feedback"); setAssistantOpen(true); };
+  const tooltipStyle: React.CSSProperties = targetRect && onScreen ? {
+    top: Math.max(12, Math.min(window.innerHeight - 310, targetRect.top)),
+    left: window.innerWidth - targetRect.right >= 356 ? targetRect.right + 12 : targetRect.left >= 356 ? targetRect.left - 352 : Math.max(12, Math.min(window.innerWidth - 352, targetRect.left))
+  } : { top: 12, left: 12 };
+  return <TourContextValue.Provider value={{ journeyId: tour.status === "active" ? tour.journeyId : null, active: tour.status === "active", onAppointmentAdvanced }}>
+    {children}
+    {hydrated && <>
+      <Modal open={welcome} onOpenChange={open => { if (!open) dismissWelcome(); }} title="Welcome to Your Hospital Management System Demo" description="Explore how this system simplifies your hospital's daily operations.">
+        <div className="demo-welcome-brand"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} unoptimized priority /></div>
+        <p className="demo-welcome-notice">All records and hospital information in this demo are fictional.</p>
+        <div className="demo-welcome-actions"><Button onClick={() => start(true)}>Start Guided Tour</Button><Button variant="secondary" onClick={dismissWelcome}>Explore Independently</Button></div>
+      </Modal>
+      {tour.status === "active" && !welcome && <div className="demo-tour-layer">
+        {targetRect && onScreen && <div className="demo-tour-highlight" aria-hidden="true" style={{ top: Math.max(4, targetRect.top - 6), left: Math.max(4, targetRect.left - 6), width: Math.min(window.innerWidth - 8, targetRect.width + 12), height: targetRect.height + 12 }} />}
+        <section className="demo-tour-tooltip" style={tooltipStyle} aria-label={`Guided tour: ${step.title}`} aria-live="polite">
+          <div className="demo-tour-progress"><span>Step {tour.index + 1} of {tourSteps.length}</span><button onClick={() => setTour(current => ({ ...current, status: "paused" }))}>Pause tour</button></div>
+          <div className="demo-tour-track"><span style={{ width: `${(tour.index + 1) / tourSteps.length * 100}%` }}/></div>
+          <h2>{step.title}</h2><p>{step.description}</p>
+          {!onScreen ? <Button variant="secondary" size="small" onClick={() => router.push(step.route(tour))}>Open this screen</Button> : !targetFound ? <p className="demo-tour-hint">This item is unavailable right now. You can continue.</p> : null}
+          {tourNotice && <p className="demo-tour-hint" role="status">{tourNotice}</p>}
+          <div className="demo-tour-controls"><Button variant="ghost" onClick={() => tour.index > 0 ? openStep(tour.index - 1) : setTour(current => ({ ...current, status: "paused" }))}><ArrowLeft size={16}/>{tour.index ? "Back" : "Skip tour"}</Button><Button variant="secondary" onClick={skipStep}>Skip step</Button><Button onClick={next}>{tour.index === tourSteps.length - 1 ? "Finish" : "Next"}<ArrowRight size={16}/></Button></div>
+        </section>
+      </div>}
+      <Modal open={tour.status === "completed"} onOpenChange={open => { if (!open) setTour(current => ({ ...current, status: "idle" })); }} title="Tour complete" description={tourCompletionText}>
+        <div className="demo-welcome-actions"><Button onClick={() => setTour(current => ({ ...current, status: "idle" }))}>Continue Exploring</Button><Button variant="secondary" onClick={() => { setTour(current => ({ ...current, status: "idle" })); share(); }}>Share Requirements</Button></div>
+      </Modal>
+      <DemoAssistant open={assistantOpen} onOpenChange={setAssistantOpen} view={assistantView} onViewChange={setAssistantView} onTour={() => start()} onRestart={() => start(true)} canResume={tour.status === "paused"} hidden={welcome || tour.status === "active" || tour.status === "completed"}/>
+      {tour.status === "paused" && !welcome && !assistantOpen && <Button variant="secondary" className="demo-tour-resume" onClick={() => start()}><RotateCcw size={16}/>Resume tour</Button>}
+    </>}
+  </TourContextValue.Provider>;
+}

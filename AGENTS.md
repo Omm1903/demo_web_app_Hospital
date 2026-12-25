@@ -25,3 +25,4 @@
 - Migrate stored demo records when changing the schema. Never silently discard prior demo changes. Reset must seed the latest schema.
 - Use strict TypeScript. Separate display formatting from business logic. Keep forms validated, feedback explicit, and destructive actions confirmed.
 - Do not add actual patient information, production authentication, or clinical decision logic to this demo.
+- Each future module must add relevant tour steps and contextual assistant responses in `src/config/demo-experience.ts` using its real routes and interface targets.

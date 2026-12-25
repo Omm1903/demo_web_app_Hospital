@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { assistantQuickActions, contextHelp, findHelpTopic, tourCompletionText, tourSteps } from "../src/config/demo-experience";
+
+test("tour steps cover linked patient and appointment routes in order", () => {
+  assert.equal(new Set(tourSteps.map(step => step.id)).size, tourSteps.length);
+  const context = { patientId: "P-9999", journeyId: "A-9999" };
+  assert.deepEqual(tourSteps.slice(0, 5).map(step => step.route(context)), ["/", "/modules/patients/new", "/modules/patients/P-9999", "/modules/appointments/new?patient=P-9999", "/modules/appointments"]);
+  assert.deepEqual(tourSteps.slice(5).map(step => step.actionStatus), ["Arrived", "Waiting", "In consultation", "Completed"]);
+  assert.ok(tourSteps.every(step => step.target.startsWith("[data-demo-tour=")));
+  assert.match(tourCompletionText, /customized to suit your hospital/);
+});
+
+test("assistant actions and matching stay focused on the demo", () => {
+  assert.equal(assistantQuickActions.length, 6);
+  assert.equal(findHelpTopic("How do I BOOK a patient appointment?")?.route, "/modules/appointments/new");
+  assert.equal(findHelpTopic("Can you diagnose symptoms?")?.route, undefined);
+  assert.match(findHelpTopic("Can you diagnose symptoms?")!.response, /can't provide medical advice/);
+  assert.match(contextHelp("/modules/patients/new"), /register a patient/);
+  assert.match(contextHelp("/modules/appointments"), /book visits/);
+});
