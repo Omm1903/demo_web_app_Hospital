@@ -2,7 +2,7 @@
 
 ## Product scope
 - This is a fictional demonstration product. Every record is synthetic. Never display demo data as genuine clinical records or give clinical recommendations.
-- Phase 1 covers the application shell and dashboard. Phase 2 adds patient management and appointments. Other modules remain planned and must be labeled clearly.
+- Phases 1–5 cover the shell, dashboard, patient management, appointments, guided demo, OPD, gynaecology, antenatal, IPD, labour room, postnatal and newborn workflows. Remaining modules must be labeled as planned.
 - Keep hospital identity and contact details in `src/config/hospital.ts`.
 - The Enclecta logo is the original file in `public/enclecta-ventures-logo.png`; preserve its pixels, colours and proportions. Configure its path in `src/config/hospital.ts` and size it only with presentation styles.
 

@@ -60,12 +60,19 @@ test("stored Phase 1 records migrate without losing patients or appointments", (
   const legacy = { ...original, version: 1, appointments: original.appointments.map(a => a.id === "A-204" ? { ...a, status: "Confirmed" } : a) };
   values.set("aarogya-phase1-demo-v1", JSON.stringify(legacy));
   const migrated = demoService.load();
-  assert.equal(migrated.version, 2);
+  assert.equal(migrated.version, 3);
   assert.equal(migrated.patients.length, original.patients.length);
   assert.equal(migrated.appointments.length, original.appointments.length);
   assert.equal(migrated.appointments.find(a => a.id === "A-204")?.status, "Scheduled");
-  assert.equal(demoService.load().version, 2);
-  assert.equal(demoService.reset().version, 2);
+  assert.equal(demoService.load().version, 3);
+  assert.equal(demoService.reset().version, 3);
+});
+
+test("Phase 2 local records migrate to clinical schema without losing prior changes", () => {
+  const values=new Map<string,string>();Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>{values.set(key,value);}}});
+  const source=seedDemoData();const legacy={version:2,patients:source.patients.map(p=>p.id==="P-1042"?{...p,name:"Edited demo name"}:p),appointments:source.appointments,admissions:source.admissions.map(a=>({id:a.id,patientId:a.patientId,ward:a.ward,bed:a.bed,admittedAt:a.admittedAt,expectedDelivery:a.expectedDelivery})),labReports:source.labReports,invoices:source.invoices,activities:source.activities};
+  values.set("aarogya-phase1-demo-v1",JSON.stringify(legacy));const migrated=demoService.load();
+  assert.equal(migrated.version,3);assert.equal(migrated.patients.find(p=>p.id==="P-1042")?.name,"Edited demo name");assert.equal(migrated.admissions[0].status,"Active");assert.ok(migrated.consultations.length>0);assert.ok(migrated.newborns.length>0);
 });
 
 test("registration through completed visit stays linked and persists", () => {

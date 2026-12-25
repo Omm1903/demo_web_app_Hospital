@@ -16,6 +16,7 @@ const patients: Patient[] = [
 ].map(([id, name, age, phone, type]) => ({ id: String(id), name: String(name), age: Number(age), phone: String(phone), type: type as Patient["type"], createdAt: atLocal(-8, 10) }));
 
 export function seedDemoData(): DemoData {
+  const offsetDay = (days: number) => dateKey(new Date(Date.now() + days * 86400000));
   const appointments: Appointment[] = [
     ["A-201", "P-1042", "Dr. Nandita Rao", 9, 15, "Antenatal review", "Completed"],
     ["A-202", "P-1043", "Dr. Rhea Kapoor", 9, 45, "Gynaecology consult", "Waiting"],
@@ -51,7 +52,21 @@ export function seedDemoData(): DemoData {
     { id: "INV-507", patientId: "P-1050", amount: 1700, paid: 1700, createdAt: atLocal(-5, 11), description: "Antenatal review" }
   ];
   return {
-    version: 2, patients: patients.map(p => ({ ...p, status: "Active" as const, assignedDoctor: p.type === "Maternity" ? "Dr. Nandita Rao" : "Dr. Rhea Kapoor" })), appointments, admissions,
+    version: 3, patients: patients.map(p => ({ ...p, status: "Active" as const, assignedDoctor: p.type === "Maternity" ? "Dr. Nandita Rao" : "Dr. Rhea Kapoor" })), appointments, admissions: admissions.map(a => ({ ...a, status: "Active" as const, doctor: a.ward === "Gynaecology" ? "Dr. Rhea Kapoor" : "Dr. Nandita Rao", reason: a.ward === "Postnatal" ? "Post-delivery observation" : "Inpatient care" })),
+    consultations: [
+      { id:"C-101", appointmentId:"A-201", patientId:"P-1042", doctor:"Dr. Nandita Rao", status:"Completed", startedAt:atLocal(0,9,15), completedAt:atLocal(0,9,45), complaints:"Routine antenatal review", vitals:"Recorded in visit notes", examination:"Review completed", diagnosis:"Doctor-recorded routine review", notes:"Fictional sample consultation", medicines:[{name:"Sample medicine entry",dosage:"Doctor recorded",frequency:"Doctor recorded",duration:"Doctor recorded",instructions:"Fictional demonstration entry"}], labRequests:"", followUpDate:offsetDay(14) },
+      { id:"C-102", appointmentId:"A-191", patientId:"P-1046", doctor:"Dr. Rhea Kapoor", status:"Completed", startedAt:atLocal(-1,11), completedAt:atLocal(-1,11,30), complaints:"Follow-up consultation", vitals:"", examination:"Review completed", diagnosis:"Doctor-recorded follow-up", notes:"Fictional sample consultation", medicines:[], labRequests:"", followUpDate:offsetDay(20) }
+    ],
+    gynaecologyRecords: [{ id:"GYN-101", consultationId:"C-102", patientId:"P-1046", menstrualHistory:"Recorded by clinician", obstetricHistory:"", medicalSurgicalHistory:"", complaints:"Follow-up", examination:"", investigations:"", assessment:"Doctor-recorded review", treatment:"", followUp:"Review planned" }],
+    pregnancies: [
+      { id:"PR-101", patientId:"P-1044", lmp:offsetDay(-125), edd:offsetDay(155), history:"First registered pregnancy", doctor:"Dr. Nandita Rao", status:"Active", highRisk:false, medicalHistory:"", registeredAt:atLocal(-8,10) },
+      { id:"PR-102", patientId:"P-1045", lmp:offsetDay(-275), edd:offsetDay(5), history:"Follow-up pregnancy", doctor:"Dr. Nandita Rao", status:"Active", highRisk:true, medicalHistory:"Doctor-marked high-risk sample", registeredAt:atLocal(-8,10) },
+      { id:"PR-103", patientId:"P-1047", lmp:offsetDay(-260), edd:offsetDay(20), history:"Registered pregnancy", doctor:"Dr. Nandita Rao", status:"Active", highRisk:false, medicalHistory:"", registeredAt:atLocal(-8,10) }
+    ],
+    antenatalVisits: [{ id:"AV-101", pregnancyId:"PR-101", patientId:"P-1044", at:atLocal(-3,10), vitals:"Recorded by care team", weight:"61 kg", fetalObservations:"Clinician observation recorded", ultrasound:"Report reviewed", laboratory:"", notes:"Fictional sample visit", prescription:"", investigations:"", instructions:"", followUpDate:offsetDay(12) }],
+    deliveries: [{ id:"D-101", admissionId:"IP-304", motherId:"P-1042", at:atLocal(-2,8), mode:"Normal", observations:"Fictional sample delivery", maternalObservations:"Recorded in chart", fetalObservations:"Recorded in chart", doctorNotes:"", nursingNotes:"", outcome:"Mother and newborn under observation", team:"Dr. Nandita Rao and nursing team" }],
+    newborns: [{ id:"NB-101", deliveryId:"D-101", admissionId:"IP-304", motherId:"P-1042", bornAt:atLocal(-2,8), gender:"Female", birthWeight:"3.1 kg", observations:"Fictional sample observations", doctorNotes:"", nursingNotes:"", vaccinations:"", feeding:"Recorded by nursing team", followUpDate:offsetDay(7), dischargeDetails:"" }],
+    postnatalRecords: [{ id:"PN-101", admissionId:"IP-304", motherId:"P-1042", at:atLocal(-1,9), vitals:"Recorded by care team", recovery:"Mother recovering under observation", doctorNotes:"", nursingNotes:"", followUpDate:offsetDay(7) }],
     labReports: [
       { id: "L-101", patientId: "P-1044", test: "Complete blood count", status: "Pending" },
       { id: "L-102", patientId: "P-1045", test: "Blood group & Rh", status: "Pending" },
@@ -73,9 +88,13 @@ export const demoService = {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const data: DemoData = JSON.parse(raw);
-        if (data.version === 2 && Array.isArray(data.patients) && Array.isArray(data.appointments)) return data;
-        if ((data.version as number) === 1 && Array.isArray(data.patients) && Array.isArray(data.appointments)) {
-          const migrated: DemoData = { ...data, version: 2, patients: data.patients.map(p => ({ ...p, status: "Active" })), appointments: data.appointments.map(a => { const oldStatus = a.status as string; return { ...a, status: oldStatus === "Confirmed" ? "Scheduled" : oldStatus === "Checked in" ? "Waiting" : a.status }; }) };
+        if (data.version === 3 && Array.isArray(data.patients) && Array.isArray(data.consultations) && Array.isArray(data.newborns)) return data;
+        if ([1, 2].includes(data.version as number) && Array.isArray(data.patients) && Array.isArray(data.appointments)) {
+          const samples = seedDemoData();
+          const consultations = samples.consultations.filter(c => data.appointments.some(a => a.id === c.appointmentId && a.patientId === c.patientId && a.status === "Completed"));
+          const pregnancies = samples.pregnancies.filter(p => data.patients.some(patient => patient.id === p.patientId));
+          const deliveries = samples.deliveries.filter(d => data.admissions.some(a => a.id === d.admissionId && a.patientId === d.motherId));
+          const migrated: DemoData = { ...data, version: 3, patients: data.patients.map(p => ({ ...p, status: p.status ?? "Active" })), appointments: data.appointments.map(a => { const oldStatus = a.status as string; return { ...a, status: oldStatus === "Confirmed" ? "Scheduled" : oldStatus === "Checked in" ? "Waiting" : a.status }; }), admissions: (data.admissions ?? []).map(a => ({ ...a, status: a.status ?? "Active" })), consultations, gynaecologyRecords: samples.gynaecologyRecords.filter(r => consultations.some(c => c.id === r.consultationId)), pregnancies, antenatalVisits: samples.antenatalVisits.filter(v => pregnancies.some(p => p.id === v.pregnancyId)), deliveries, newborns: samples.newborns.filter(n => deliveries.some(d => d.id === n.deliveryId)), postnatalRecords: samples.postnatalRecords.filter(r => deliveries.some(d => d.admissionId === r.admissionId)) };
           demoService.save(migrated);
           return migrated;
         }
@@ -109,9 +128,10 @@ export function duplicatePatient(patients: Patient[], input: Pick<Patient,"name"
 export function dashboardMetrics(data: DemoData, now = new Date()) {
   const todayAppointments = data.appointments.filter(a => isToday(a.at, now) && a.status !== "Cancelled");
   const todayPatientIds = new Set(todayAppointments.filter(a => a.status === "Arrived" || a.status === "Waiting" || a.status === "In consultation" || a.status === "Completed").map(a => a.patientId));
-  const expected = data.admissions.filter(a => a.expectedDelivery && isToday(a.expectedDelivery, now));
+  const expected = data.admissions.filter(a => a.status !== "Discharged" && a.expectedDelivery && isToday(a.expectedDelivery, now));
   const collections = data.invoices.filter(i => isToday(i.createdAt, now)).reduce((sum, i) => sum + i.paid, 0);
-  return { appointments: todayAppointments.length, opd: todayPatientIds.size, admitted: data.admissions.length, availableBeds: totalBeds - data.admissions.length, expectedDeliveries: expected.length, collections, waiting: todayAppointments.filter(a => a.status === "Waiting"), pendingLabs: data.labReports.filter(l => l.status === "Pending"), expected };
+  const admitted = data.admissions.filter(a => a.status !== "Discharged").length;
+  return { appointments: todayAppointments.length, opd: todayPatientIds.size, admitted, availableBeds: totalBeds - admitted, expectedDeliveries: expected.length, collections, waiting: todayAppointments.filter(a => a.status === "Waiting"), pendingLabs: data.labReports.filter(l => l.status === "Pending"), expected };
 }
 
 export function getPatient(data: DemoData, id: string) { return data.patients.find(p => p.id === id); }

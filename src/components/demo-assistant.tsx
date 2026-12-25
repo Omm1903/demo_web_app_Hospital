@@ -37,7 +37,7 @@ export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, 
     if (action.kind === "restart") { onOpenChange(false); onRestart(); return; }
     if (action.kind === "route" && action.route) { go(action.route); return; }
     if (action.kind === "feedback") { onViewChange("feedback"); return; }
-    setReply("The dashboard, Patients and Appointments are interactive. Other modules in the navigation are marked as coming soon.");
+    setReply("Patient Care, OPD, IPD and Maternity Care are interactive. Laboratory, Pharmacy, Billing and administration are marked as coming soon.");
     setReplyRoute({ label: "Open dashboard", route: "/" });
   };
   const answer = (event: React.FormEvent) => {
