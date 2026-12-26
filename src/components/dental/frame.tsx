@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Activity, CalendarDays, ChartColumn, ClipboardList, CreditCard, FlaskConical, HelpCircle, LayoutDashboard, Package, Settings, Smile, Users, UserRoundCog, X, type LucideIcon } from "lucide-react";
+import { Activity, CalendarDays, ChartColumn, ClipboardList, CreditCard, FlaskConical, HelpCircle, LayoutDashboard, Menu, Package, PanelLeftClose, PanelLeftOpen, Settings, Smile, Users, UserRoundCog, X, type LucideIcon } from "lucide-react";
 import { hospital, dentalHospital } from "@/config/hospital";
 import { dentalDemoRoute } from "@/config/specialties";
 import { dentalDentistTour, dentalHelpTopics, dentalOwnerTour } from "@/config/demo-experience";
@@ -21,6 +21,11 @@ export const dentalSections: { id: DentalSection; label: string; icon: LucideIco
   { id: "billing", label: "Billing", icon: CreditCard }, { id: "inventory", label: "Inventory", icon: Package },
   { id: "staff", label: "Dentists & Staff", icon: UserRoundCog }, { id: "reports", label: "Reports", icon: ChartColumn },
   { id: "settings", label: "Settings", icon: Settings }
+];
+const dentalSectionGroups: { label: string; sections: DentalSection[] }[] = [
+  { label: "Clinic", sections: ["overview", "patients", "appointments"] },
+  { label: "Clinical care", sections: ["chart", "consultations", "treatments", "chairs", "lab"] },
+  { label: "Operations", sections: ["billing", "inventory", "staff", "reports", "settings"] }
 ];
 export const dentalRoute = (section: DentalSection) => section === "overview" ? dentalDemoRoute : `${dentalDemoRoute}/${section}`;
 const permissions: Record<DentalRole, DentalSection[]> = {
@@ -47,6 +52,8 @@ export function DentalFrame({ children }: { children: React.ReactNode }) {
   const { data, actions } = useDental();
   const section = (pathname.split("/")[3] || "overview") as DentalSection;
   const [welcome, setWelcome] = useState(false);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const [navigationCollapsed, setNavigationCollapsed] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -60,18 +67,21 @@ export function DentalFrame({ children }: { children: React.ReactNode }) {
   }, []);
   useEffect(() => {
     if (!step || pathname !== step.route) return;
-    const timer = window.setTimeout(() => document.querySelector(`[data-dental-tour="${step.target}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" }), 180);
+    const timer = window.setTimeout(() => document.querySelector(`[data-dental-tour="${step.target}"]`)?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }), 180);
     return () => window.clearTimeout(timer);
   }, [pathname, step]);
+  useEffect(() => { const timer = window.setTimeout(() => setNavigationOpen(false), 0); return () => window.clearTimeout(timer); }, [pathname]);
+  useEffect(() => { if (!navigationOpen) return; document.querySelector<HTMLButtonElement>(".dental-sidebar-close")?.focus(); const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setNavigationOpen(false); document.querySelector<HTMLButtonElement>(".dental-menu-trigger")?.focus(); } }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [navigationOpen]);
+  const closeNavigation = () => { setNavigationOpen(false); document.querySelector<HTMLButtonElement>(".dental-menu-trigger")?.focus(); };
   const dismissWelcome = () => { setWelcome(false); try { localStorage.setItem("enclecta-dental-welcome-v1", "seen"); } catch { /* Storage may be unavailable. */ } };
   const startTour = (mode: "dentist" | "owner") => { dismissWelcome(); setAssistantOpen(false); actions.role(mode === "dentist" ? "Dentist" : "Clinic Owner"); setTour({ mode, index: 0 }); router.push((mode === "dentist" ? dentalDentistTour : dentalOwnerTour)[0].route); };
   const moveTour = (index: number) => { if (!tour) return; if (index >= steps.length) { setTour(null); return; } const next = Math.max(0, index); setTour({ ...tour, index: next }); router.push(steps[next].route); };
   const ask = (event: React.FormEvent) => { event.preventDefault(); const value = question.trim().toLowerCase(); if (!value) return; const topic = dentalHelpTopics.find(item => item.words.some(word => value.includes(word))); setAnswer(topic?.answer ?? "I can explain the available dental demo sections. Choose a section or start a guided journey."); setAnswerRoute(topic?.route ?? ""); setQuestion(""); };
   const allowed = canViewDental(data.role, section);
-  return <div className="dental-frame">
-    <aside className="dental-sidebar" aria-label="Dental demo navigation"><Link href="/" className="dental-logo"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} unoptimized /><span>Enclecta Healthcare Solutions</span></Link><div className="dental-clinic-label"><strong>{data.settings.name}</strong><small>INTERACTIVE DENTAL DEMO</small></div><nav className="dental-nav">{dentalSections.filter(item => canViewDental(data.role, item.id)).map(item => { const Icon = item.icon; return <Link key={item.id} href={dentalRoute(item.id)} className={`dental-nav-link ${section === item.id ? "is-active" : ""}`} aria-current={section === item.id ? "page" : undefined}><Icon size={18} aria-hidden="true"/><span>{item.label}</span></Link>; })}</nav><p className="dental-sidebar-foot">{hospital.developerLabel}</p></aside>
-    <div className="dental-main"><header className="dental-topbar"><div><strong>{data.settings.name}</strong><span><Badge tone="info">Interactive Demo</Badge></span></div><div className="dental-top-actions"><label className="dental-role-picker"><span>Demo role</span><select value={data.role} onChange={event => { const role = event.target.value as DentalRole; actions.role(role); if (!canViewDental(role, section)) router.push(dentalDemoRoute); }}>{dentalRoles.map(role => <option key={role}>{role}</option>)}</select></label><Link href="/" className="button-link-secondary">Specialties</Link></div></header>
-      <nav className="dental-mobile-nav" aria-label="Dental demo sections">{dentalSections.filter(item => canViewDental(data.role, item.id)).map(item => <Link key={item.id} href={dentalRoute(item.id)} aria-current={section === item.id ? "page" : undefined} className={section === item.id ? "is-active" : ""}>{item.label}</Link>)}</nav>
+  return <div className={`dental-frame ${navigationCollapsed ? "dental-frame-collapsed" : ""}`}>
+    {navigationOpen && <button type="button" className="dental-navigation-backdrop" aria-label="Close dental navigation" onClick={closeNavigation} />}
+    <aside id="dental-navigation" className={`dental-sidebar ${navigationOpen ? "dental-sidebar-open" : ""}`} aria-label="Dental demo navigation"><div className="dental-sidebar-head"><Link href="/" className="dental-logo"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} unoptimized /><span>Enclecta Healthcare Solutions</span></Link><Button className="dental-sidebar-close" variant="ghost" size="icon" aria-label="Close dental navigation" onClick={closeNavigation}><X size={20}/></Button></div><div className="dental-clinic-label"><strong>{data.settings.name}</strong><small>INTERACTIVE DENTAL DEMO</small></div><nav className="dental-nav">{dentalSectionGroups.map(group => { const items = dentalSections.filter(item => group.sections.includes(item.id) && canViewDental(data.role, item.id)); return items.length ? <div className="dental-nav-group" key={group.label}><span className="dental-nav-heading">{group.label}</span>{items.map(item => { const Icon = item.icon; return <Link key={item.id} href={dentalRoute(item.id)} title={item.label} onClick={closeNavigation} className={`dental-nav-link ${section === item.id ? "is-active" : ""}`} aria-current={section === item.id ? "page" : undefined}><Icon size={18} aria-hidden="true"/><span>{item.label}</span></Link>; })}</div> : null; })}</nav><p className="dental-sidebar-foot">{hospital.developerLabel}</p><Button className="dental-sidebar-collapse" variant="ghost" size="icon" aria-label={navigationCollapsed ? "Expand dental navigation" : "Collapse dental navigation"} onClick={() => setNavigationCollapsed(!navigationCollapsed)}>{navigationCollapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</Button></aside>
+    <div className="dental-main"><header className="dental-topbar"><div><Button className="dental-menu-trigger" variant="ghost" size="icon" aria-label="Open dental navigation" aria-controls="dental-navigation" aria-expanded={navigationOpen} onClick={() => setNavigationOpen(true)}><Menu size={22}/></Button><strong>{data.settings.name}</strong><span><Badge tone="info">Interactive Demo</Badge></span></div><div className="dental-top-actions"><label className="dental-role-picker"><span>Demo role</span><select value={data.role} onChange={event => { const role = event.target.value as DentalRole; actions.role(role); if (!canViewDental(role, section)) router.push(dentalDemoRoute); }}>{dentalRoles.map(role => <option key={role}>{role}</option>)}</select></label><Link href="/" className="button-link-secondary">Specialties</Link></div></header>
       <p className="dental-demo-warning">{dentalHospital.demoNotice}</p>
       <main className="dental-content">{allowed ? children : <Card className="dental-card"><h1>Section unavailable for this demo role</h1><p>Choose a section shown in the navigation or switch roles.</p></Card>}</main>
     </div>
