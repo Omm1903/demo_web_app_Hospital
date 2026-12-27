@@ -1,5 +1,5 @@
 import type { AppointmentStatus } from "@/lib/types";
-import { maternityDemoRoute } from "@/config/specialties";
+import { maternityDemoRoute, orthopaedicsDemoRoute } from "@/config/specialties";
 
 export type TourContext = { patientId: string; journeyId: string | null };
 export type TourStep = {
@@ -125,6 +125,34 @@ export function contextHelp(pathname: string) {
 }
 
 export type DentalTourStep = { id: string; title: string; description: string; route: string; target: string };
+export type OrthopaedicsTourStep = { title: string; description: string; route: string; target: string };
+export const orthopaedicsTours = {
+  doctor: [
+    { title: "Today's clinical work", description: "Review the fictional queue and open a patient record.", route: orthopaedicsDemoRoute, target: "overview" },
+    { title: "Patient history", description: "Search for a patient and review linked visits and records.", route: `${orthopaedicsDemoRoute}/patients`, target: "patients" },
+    { title: "Consultation", description: "Record a clinician-entered examination and follow-up.", route: `${orthopaedicsDemoRoute}/consultations`, target: "consultations" },
+    { title: "Procedure progress", description: "Track a procedure recorded by the care team without automated treatment advice.", route: `${orthopaedicsDemoRoute}/procedures`, target: "procedures" },
+    { title: "Recovery milestones", description: "Track the milestones entered by the care team.", route: `${orthopaedicsDemoRoute}/recovery`, target: "recovery" }
+  ],
+  owner: [
+    { title: "Clinic overview", description: "See today's visits, recovery work and outstanding payments.", route: orthopaedicsDemoRoute, target: "overview" },
+    { title: "Appointments", description: "Inspect doctor bookings and the patient queue.", route: `${orthopaedicsDemoRoute}/appointments`, target: "appointments" },
+    { title: "Billing", description: "Review consultation invoices and simulated payments.", route: `${orthopaedicsDemoRoute}/billing`, target: "billing" }
+  ],
+  receptionist: [
+    { title: "Register a patient", description: "Add a fictional patient and search existing records.", route: `${orthopaedicsDemoRoute}/patients`, target: "patients" },
+    { title: "Book a visit", description: "Choose an open doctor slot, then manage arrival and waiting status.", route: `${orthopaedicsDemoRoute}/appointments`, target: "appointments" },
+    { title: "Record a payment", description: "Open a simulated invoice and enter a payment.", route: `${orthopaedicsDemoRoute}/billing`, target: "billing" }
+  ]
+} satisfies Record<string, OrthopaedicsTourStep[]>;
+export const orthopaedicsHelpTopics = [
+  { words: ["patient", "register", "history"], answer: "Use Patients to register fictional records and inspect linked visits.", route: `${orthopaedicsDemoRoute}/patients` },
+  { words: ["appointment", "book", "queue", "arrive"], answer: "Appointments checks doctor availability and follows the scheduled-to-completed visit journey.", route: `${orthopaedicsDemoRoute}/appointments` },
+  { words: ["consult", "examination", "assessment"], answer: "Clinicians can save an examination and assessment. The demo does not generate clinical advice.", route: `${orthopaedicsDemoRoute}/consultations` },
+  { words: ["procedure", "operation"], answer: "Procedure records show clinician-entered details and progress.", route: `${orthopaedicsDemoRoute}/procedures` },
+  { words: ["recovery", "milestone", "follow-up"], answer: "Recovery plans display milestones recorded by the care team and their progress.", route: `${orthopaedicsDemoRoute}/recovery` },
+  { words: ["bill", "invoice", "payment"], answer: "Billing creates consultation invoices and records simulated payments.", route: `${orthopaedicsDemoRoute}/billing` }
+];
 export const dentalDentistTour: DentalTourStep[] = [
   { id: "patient", title: "Patient profile", description: "Review a fictional patient's dental and medical history.", route: "/demo/dental/patients", target: "patient-profile" },
   { id: "chart", title: "Dental chart", description: "Select FDI tooth numbers and record clinician-entered observations.", route: "/demo/dental/chart", target: "odontogram" },

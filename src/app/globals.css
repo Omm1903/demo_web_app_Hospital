@@ -536,4 +536,19 @@ body, .app-frame { min-width:320px; }
   .pregnancy-trimester { align-items:flex-start; flex-direction:column; gap:2px; }
   .clinical-visit { padding:12px; }
 }
+.ortho-frame .dental-clinic-label { background:#FFF5E7; }
+.ortho-frame .dental-nav-link.is-active { color:#173B54; background:#FCEFD9; }
+.ortho-frame .dental-list-row > button { flex:none; }
+.ortho-schedule-list { margin-top:16px; }
+.ortho-milestone-form { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+.ortho-resume { position:fixed; z-index:30; right:18px; bottom:78px; box-shadow:0 4px 16px #173B5420; }
+.ortho-tour .dental-tour-actions { margin-top:12px; }
+@media(max-width:767px) { .ortho-resume { right:12px; bottom:70px; } }
 @media print { .dental-sidebar,.dental-topbar,.dental-mobile-nav,.dental-demo-warning,.dental-help-trigger,.dental-tour,.dental-content > :not(.dental-page) { display:none!important; }.dental-frame { display:block; }.dental-content { padding:0; }.dental-page > :not(.dental-card) { display:none!important; }.dental-card { border:0; box-shadow:none; }.dental-card > :not(.dental-print) { display:none!important; } }
+@media print {
+  body:has(.ortho-print-target) * { visibility:hidden!important; }
+  body:has(.ortho-print-target) .dental-card > .dental-list { display:block!important; }
+  .ortho-print-target,.ortho-print-target * { visibility:visible!important; }
+  .ortho-print-target { position:absolute; top:0; left:0; width:100%; margin:0; border:0; box-shadow:none; }
+  .ortho-print-target button { display:none!important; }
+}
