@@ -31,7 +31,7 @@ export function seedDentalData(): DentalData {
     { id: "DP-105", name: "Kabir Nair", age: 54, phone: "90000 04105", email: "", allergies: "None recorded", medicalHistory: "No history entered", dentalHistory: "Implant treatment discussion", createdAt: atLocal(-3, 12) }
   ];
   return {
-    version: 1, patients,
+    version: 2, patients,
     dentists: [
       { id: "DDS-101", name: "Dr. Anika Desai", specialty: "Restorative dentistry", availableDays: [1,2,3,4,5,6], workStart: "09:00", workEnd: "17:00", fee: 600, active: true },
       { id: "DDS-102", name: "Dr. Vihaan Rao", specialty: "Orthodontics", availableDays: [1,2,3,4,5,6], workStart: "10:00", workEnd: "18:00", fee: 700, active: true },
@@ -74,7 +74,7 @@ export function seedDentalData(): DentalData {
     sterilization: [{ id: "DSR-101", instrumentBatch: "KIT-12", cycle: "Autoclave cycle entered by staff", at: atLocal(0, 8), staff: "Nisha Patel", note: "Demo log only; no compliance verification" }],
     staff: [{ id: "DSTAFF-101", name: "Nisha Patel", role: "Dental Assistant", shift: "Day", active: true }, { id: "DSTAFF-102", name: "Arjun Das", role: "Receptionist", shift: "Day", active: true }],
     expenses: [{ id: "DEXP-101", description: "Dental supplies purchase", amount: 3800, at: atLocal(-1, 16) }],
-    settings: { name: dentalHospital.name, phone: dentalHospital.phone, email: dentalHospital.email, address: dentalHospital.location }, role: "Clinic Owner"
+    settings: { name: dentalHospital.name, phone: dentalHospital.phone, email: dentalHospital.email, address: dentalHospital.location, logoPath: null }, role: "Clinic Owner"
   };
 }
 
@@ -83,10 +83,10 @@ export const dentalStorage = {
     try {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
-        const stored = JSON.parse(raw) as DentalData;
-        if (stored.version === 1 && Array.isArray(stored.patients) && Array.isArray(stored.appointments)) {
+        const stored = JSON.parse(raw) as Omit<DentalData, "version"> & { version: number };
+        if ((stored.version === 1 || stored.version === 2) && Array.isArray(stored.patients) && Array.isArray(stored.appointments)) {
           const seed = seedDentalData();
-          return { ...seed, ...stored, rates: stored.rates ?? seed.rates, settings: { ...seed.settings, ...stored.settings } };
+          return { ...seed, ...stored, version: 2, rates: stored.rates ?? seed.rates, settings: { ...seed.settings, ...stored.settings } };
         }
       }
     } catch { /* The demo remains usable when browser storage is unavailable. */ }

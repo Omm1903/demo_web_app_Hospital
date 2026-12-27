@@ -1,18 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Badge, Button } from "@/components/ui/primitives";
 import { useDental } from "@/lib/dental-store";
 import { dentalPatientLabel } from "@/lib/dental-service";
-import { formatCurrency, formatDate } from "@/lib/format";
+import { formatCurrency, formatDate, isToday } from "@/lib/format";
 import { DentalNotice, useDentalAction } from "@/components/dental/frame";
 import { DentalCard, DentalHeading, DentalPatientSelect, formText } from "@/components/dental/ui";
 
 export function DentalChairs() {
   const { data, actions } = useDental(); const { feedback, run } = useDentalAction();
   const [notes, setNotes] = useState<Record<string, string>>({});
-  return <div className="dental-page"><DentalHeading title="Dental chairs" description="See chair availability, booked visits and maintenance at a glance." tour="chairs"/><DentalNotice message={feedback}/><div className="dental-card-grid">{data.chairs.map(chair => { const bookings = data.appointments.filter(item => item.chairId === chair.id && item.status !== "Cancelled" && item.status !== "No show").sort((a,b) => a.at.localeCompare(b.at)); const inUse = bookings.some(item => item.status === "In consultation"); return <DentalCard key={chair.id} title={chair.name}><div className="dental-stack"><Badge tone={chair.status === "Maintenance" ? "warning" : inUse ? "info" : "success"}>{chair.status === "Maintenance" ? "Maintenance" : inUse ? "In use" : "Available"}</Badge><p>{chair.note}</p><label className="dental-field"><span>Chair note</span><input value={notes[chair.id] ?? chair.note} onChange={event => setNotes(current => ({...current, [chair.id]: event.target.value}))}/></label><Button variant="secondary" onClick={() => run(() => actions.chair(chair.id, chair.status === "Maintenance" ? "Available" : "Maintenance", notes[chair.id] ?? chair.note), "Chair status updated.")}>{chair.status === "Maintenance" ? "Return to service" : "Mark maintenance"}</Button><h3>Upcoming and recent visits</h3>{bookings.slice(0,4).map(item => <p className="dental-brief" key={item.id}>{formatDate(item.at)} · {dentalPatientLabel(data,item.patientId)} · {item.status}</p>)}</div></DentalCard>; })}</div></div>;
+  const [availableOnly, setAvailableOnly] = useState(false);
+  useEffect(() => { const timer = window.setTimeout(() => setAvailableOnly(new URLSearchParams(window.location.search).get("availability") === "available"), 0); return () => window.clearTimeout(timer); }, []);
+  const visibleChairs = data.chairs.filter(chair => !availableOnly || (chair.status === "Available" && !data.appointments.some(item => item.chairId === chair.id && isToday(item.at) && item.status === "In consultation")));
+  return <div className="dental-page"><DentalHeading title="Dental chairs" description="See chair availability, booked visits and maintenance at a glance." tour="chairs"/><DentalNotice message={feedback}/><label className="dental-check-row"><input type="checkbox" checked={availableOnly} onChange={event => setAvailableOnly(event.target.checked)}/><span>Available chairs only</span></label><div className="dental-card-grid">{visibleChairs.map(chair => { const bookings = data.appointments.filter(item => item.chairId === chair.id && item.status !== "Cancelled" && item.status !== "No show").sort((a,b) => a.at.localeCompare(b.at)); const inUse = bookings.some(item => item.status === "In consultation"); return <DentalCard key={chair.id} title={chair.name}><div className="dental-stack"><Badge tone={chair.status === "Maintenance" ? "warning" : inUse ? "info" : "success"}>{chair.status === "Maintenance" ? "Maintenance" : inUse ? "In use" : "Available"}</Badge><p>{chair.note}</p><label className="dental-field"><span>Chair note</span><input value={notes[chair.id] ?? chair.note} onChange={event => setNotes(current => ({...current, [chair.id]: event.target.value}))}/></label><Button variant="secondary" onClick={() => run(() => actions.chair(chair.id, chair.status === "Maintenance" ? "Available" : "Maintenance", notes[chair.id] ?? chair.note), "Chair status updated.")}>{chair.status === "Maintenance" ? "Return to service" : "Mark maintenance"}</Button><h3>Upcoming and recent visits</h3>{bookings.slice(0,4).map(item => <p className="dental-brief" key={item.id}>{formatDate(item.at)} · {dentalPatientLabel(data,item.patientId)} · {item.status}</p>)}</div></DentalCard>; })}</div></div>;
 }
 
 export function DentalLab() {

@@ -5,7 +5,7 @@ import { dentalDentistTour, dentalOwnerTour } from "../src/config/demo-experienc
 
 test("dental records are fictional, isolated, and assign stable IDs", () => {
   const seed = seedDentalData();
-  assert.equal(seed.version, 1);
+  assert.equal(seed.version, 2);
   assert.ok(seed.patients.length >= 5 && seed.plans.length >= 3);
   assert.ok(seed.patients.every(item => item.id.startsWith("DP-")));
   assert.equal(dentalId("DP", seed.patients), "DP-106");
@@ -13,6 +13,21 @@ test("dental records are fictional, isolated, and assign stable IDs", () => {
   const created = saveDentalPatient(seed, { name: "Demo Patient", age: 29, phone: "9000004199", email: "", allergies: "", medicalHistory: "", dentalHistory: "" });
   assert.equal(created.patient.id, "DP-106");
   assert.equal(seed.patients.length, 5);
+});
+
+test("dental version 1 records keep changes when hospital branding is added", () => {
+  const original = globalThis.localStorage;
+  const seed = seedDentalData();
+  const legacy = { ...seed, version: 1, patients: [{ ...seed.patients[0], name: "Saved Fictional Patient" }, ...seed.patients.slice(1)], settings: { name: "Saved Clinic", phone: seed.settings.phone, email: seed.settings.email, address: seed.settings.address } };
+  const values = new Map([["enclecta-dental-demo-v1", JSON.stringify(legacy)]]);
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) } });
+  try {
+    const migrated = dentalStorage.load();
+    assert.equal(migrated.version, 2);
+    assert.equal(migrated.patients[0].name, "Saved Fictional Patient");
+    assert.equal(migrated.settings.name, "Saved Clinic");
+    assert.equal(migrated.settings.logoPath, null);
+  } finally { Object.defineProperty(globalThis, "localStorage", { configurable: true, value: original }); }
 });
 
 test("booking checks dentist and chair conflicts", () => {

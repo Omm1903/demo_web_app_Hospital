@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Next.js. The Gynaecology & Maternity, Dental and Orthopaedics cards lead to separate interactive demos. Other specialties are marked Coming Soon.
+Open the local address printed by Next.js. The Gynaecology & Maternity, Dental, Orthopaedics and IVF & Fertility cards lead to separate interactive demos. Other specialties are marked Coming Soon.
 
 ## Verify
 

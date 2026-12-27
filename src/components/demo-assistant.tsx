@@ -11,9 +11,9 @@ import { Button, Select } from "@/components/ui/primitives";
 const feedbackKey = "aarogya-demo-feedback-v1";
 type Feedback = { kind: string; text: string; savedAt: string };
 
-export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, onOwnerTour, onRestart, canResume, hidden }: {
+export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, onOwnerTour, onReceptionistTour, onRestart, canResume, hidden }: {
   open: boolean; onOpenChange: (open: boolean) => void; view: "help" | "feedback"; onViewChange: (view: "help" | "feedback") => void;
-  onTour: () => void; onOwnerTour: () => void; onRestart: () => void; canResume: boolean; hidden: boolean;
+  onTour: () => void; onOwnerTour: () => void; onReceptionistTour: () => void; onRestart: () => void; canResume: boolean; hidden: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -36,6 +36,7 @@ export function DemoAssistant({ open, onOpenChange, view, onViewChange, onTour, 
     if (!action) return;
     if (action.kind === "tour") { onOpenChange(false); onTour(); return; }
     if (action.kind === "owner-tour") { onOpenChange(false); onOwnerTour(); return; }
+    if (action.kind === "receptionist-tour") { onOpenChange(false); onReceptionistTour(); return; }
     if (action.kind === "restart") { onOpenChange(false); onRestart(); return; }
     if (action.kind === "route" && action.route) { go(action.route); return; }
     if (action.kind === "feedback") { onViewChange("feedback"); return; }

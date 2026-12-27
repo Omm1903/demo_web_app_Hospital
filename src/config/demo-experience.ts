@@ -1,5 +1,5 @@
 import type { AppointmentStatus } from "@/lib/types";
-import { maternityDemoRoute, orthopaedicsDemoRoute } from "@/config/specialties";
+import { ivfDemoRoute, maternityDemoRoute, orthopaedicsDemoRoute } from "@/config/specialties";
 
 export type TourContext = { patientId: string; journeyId: string | null };
 export type TourStep = {
@@ -58,13 +58,21 @@ export const ownerTourSteps: TourStep[] = [
   { id: "owner-staff", title: "People and schedules", description: "Review doctor availability, staff shifts and attendance.", route: () => "/modules/doctors-staff", target: '[data-demo-tour="doctors-staff-overview"]' },
   { id: "owner-settings", title: "Hospital administration", description: "Manage the hospital's demo identity and preferences.", route: () => "/modules/settings", target: '[data-demo-tour="hospital-settings"]' }
 ];
+export const receptionistTourSteps: TourStep[] = [
+  { id: "reception-registration", title: "Patient registration", description: "Register a fictional patient with clear contact details.", route: () => "/modules/patients/new", target: '[data-demo-tour="patient-registration"]' },
+  { id: "reception-directory", title: "Patient directory", description: "Find a patient and open their visit history.", route: () => "/modules/patients", target: '[data-demo-tour="patient-directory"]' },
+  { id: "reception-booking", title: "Appointment booking", description: "Choose an available doctor and time for a visit.", route: () => "/modules/appointments/new", target: '[data-demo-tour="appointment-booking"]' },
+  { id: "reception-queue", title: "Daily appointment queue", description: "Record patient arrival and waiting status.", route: () => "/modules/appointments", target: '[data-demo-tour="appointment-management"]' },
+  { id: "reception-billing", title: "Billing desk", description: "Review invoices and simulated payments.", route: () => "/modules/billing-payments", target: '[data-demo-tour="billing-overview"]' }
+];
 
 export const tourCompletionText = "You've explored the core hospital workflows. This system can be customized to suit your hospital's requirements.";
 
-export type AssistantAction = { id: string; label: string; kind: "tour" | "owner-tour" | "route" | "modules" | "feedback" | "restart"; route?: string };
+export type AssistantAction = { id: string; label: string; kind: "tour" | "owner-tour" | "receptionist-tour" | "route" | "modules" | "feedback" | "restart"; route?: string };
 export const assistantQuickActions: AssistantAction[] = [
   { id: "guide", label: "Doctor's Journey", kind: "tour" },
   { id: "owner", label: "Hospital owner tour", kind: "owner-tour" },
+  { id: "receptionist", label: "Receptionist tour", kind: "receptionist-tour" },
   { id: "register", label: "Register a patient", kind: "route", route: "/modules/patients/new" },
   { id: "book", label: "Book an appointment", kind: "route", route: "/modules/appointments/new" },
   { id: "modules", label: "Explore available modules", kind: "modules" },
@@ -126,6 +134,36 @@ export function contextHelp(pathname: string) {
 
 export type DentalTourStep = { id: string; title: string; description: string; route: string; target: string };
 export type OrthopaedicsTourStep = { title: string; description: string; route: string; target: string };
+export type IvfTourStep = { title: string; description: string; route: string; target: string };
+export const ivfTours = {
+  doctor: [
+    { title: "Fertility dashboard", description: "Review today's visits, active cycles and pending records.", route: ivfDemoRoute, target: "overview" },
+    { title: "Cycle timeline", description: "Open a patient cycle and review milestones recorded by the team.", route: `${ivfDemoRoute}/cycles`, target: "cycles" },
+    { title: "Procedure records", description: "Review linked planned and recorded procedures.", route: `${ivfDemoRoute}/procedures`, target: "procedures" }
+  ],
+  owner: [
+    { title: "Centre activity", description: "Review operational metrics calculated from fictional records.", route: ivfDemoRoute, target: "overview" },
+    { title: "Appointments", description: "Inspect specialist schedules and patient visits.", route: `${ivfDemoRoute}/appointments`, target: "appointments" },
+    { title: "Billing", description: "Review linked invoices and simulated collections.", route: `${ivfDemoRoute}/billing`, target: "billing" }
+  ],
+  receptionist: [
+    { title: "Patient registration", description: "Add a fictional profile and search existing records.", route: `${ivfDemoRoute}/patients`, target: "patients" },
+    { title: "Book a visit", description: "Choose a patient, specialist and available time.", route: `${ivfDemoRoute}/appointments`, target: "appointments" }
+  ],
+  ivf: [
+    { title: "Patient and cycle", description: "See how every cycle stays linked to a patient.", route: `${ivfDemoRoute}/cycles`, target: "cycles" },
+    { title: "Embryology verification", description: "Follow entered observations and human verification history.", route: `${ivfDemoRoute}/embryology`, target: "embryology" },
+    { title: "Scheduled procedures", description: "Review recorded milestones and upcoming procedures.", route: `${ivfDemoRoute}/procedures`, target: "procedures" }
+  ]
+} satisfies Record<string, IvfTourStep[]>;
+export const ivfHelpTopics = [
+  { words: ["patient", "register"], answer: "Register a fictional patient and search existing profiles here.", route: `${ivfDemoRoute}/patients` },
+  { words: ["appointment", "book", "schedule"], answer: "Appointments checks specialist booking conflicts and follows the visit journey.", route: `${ivfDemoRoute}/appointments` },
+  { words: ["cycle", "timeline", "milestone"], answer: "Cycles show clinician-entered milestones linked to each patient.", route: `${ivfDemoRoute}/cycles` },
+  { words: ["embryology", "verify", "observation"], answer: "Embryology records preserve the entry and human verification history.", route: `${ivfDemoRoute}/embryology` },
+  { words: ["procedure"], answer: "Procedures are linked to cycles and updated by staff.", route: `${ivfDemoRoute}/procedures` },
+  { words: ["bill", "invoice", "payment"], answer: "Billing creates invoices from recorded procedures and stores simulated payments.", route: `${ivfDemoRoute}/billing` }
+];
 export const orthopaedicsTours = {
   doctor: [
     { title: "Today's clinical work", description: "Review the fictional queue and open a patient record.", route: orthopaedicsDemoRoute, target: "overview" },
@@ -167,6 +205,11 @@ export const dentalOwnerTour: DentalTourStep[] = [
   { id: "billing", title: "Billing", description: "Prepare a demo invoice and track partial payments.", route: "/demo/dental/billing", target: "billing" },
   { id: "inventory", title: "Inventory", description: "Check stock batches, purchases and low-stock items.", route: "/demo/dental/inventory", target: "inventory" },
   { id: "reports", title: "Financial reports", description: "Compare billed revenue, collections, expenses and outstanding balances.", route: "/demo/dental/reports", target: "reports" }
+];
+export const dentalReceptionistTour: DentalTourStep[] = [
+  { id: "patients", title: "Patient registration", description: "Add a fictional patient and review the profile.", route: "/demo/dental/patients", target: "patient-profile" },
+  { id: "appointments", title: "Book a visit", description: "Choose a dentist, chair and open time for a visit.", route: "/demo/dental/appointments", target: "follow-up" },
+  { id: "billing", title: "Billing desk", description: "Review invoices and record a simulated payment.", route: "/demo/dental/billing", target: "billing" }
 ];
 export const dentalHelpTopics = [
   { words: ["patient", "register", "history"], answer: "Use Patients to register fictional records and review their dental and medical history.", route: "/demo/dental/patients" },

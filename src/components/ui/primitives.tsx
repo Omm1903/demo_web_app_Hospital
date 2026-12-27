@@ -8,8 +8,8 @@ import { X } from "lucide-react";
 import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, SelectHTMLAttributes } from "react";
 
 export const cn = (...values: Parameters<typeof clsx>) => twMerge(clsx(values));
-const buttonStyle = cva("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-not-allowed disabled:opacity-50", {
-  variants: { variant: { primary: "bg-teal text-white hover:bg-[#117674]", secondary: "border border-[#D9E2E8] bg-white text-navy hover:bg-[#F3F7F8]", ghost: "text-[#455F70] hover:bg-[#EDF3F4]", danger: "bg-[#B23B49] text-white hover:bg-[#982E3B]" }, size: { default: "px-4", icon: "w-11 px-0", small: "min-h-11 px-3" } },
+const buttonStyle = cva("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-focus)] disabled:cursor-not-allowed disabled:opacity-50", {
+  variants: { variant: { primary: "border border-[var(--theme-border)] bg-teal text-themeOnPrimary hover:bg-[var(--theme-primary-hover)] active:bg-[var(--theme-primary-pressed)]", secondary: "border border-[#D9E2E8] bg-white text-navy hover:border-[var(--theme-border)] hover:bg-[var(--theme-soft)]", ghost: "text-[#455F70] hover:bg-[var(--theme-soft)]", danger: "bg-[#B23B49] text-white hover:bg-[#982E3B]" }, size: { default: "px-4", icon: "w-11 px-0", small: "min-h-11 px-3" } },
   defaultVariants: { variant: "primary", size: "default" }
 });
 export function Button({ className, variant, size, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonStyle>) { return <button className={cn(buttonStyle({ variant, size }), className)} {...props} />; }

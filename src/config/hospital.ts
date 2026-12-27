@@ -28,3 +28,11 @@ export const orthopaedicsHospital = {
   location: "Bengaluru, Karnataka",
   demoNotice: "Interactive orthopaedics demo with fictional records. Not for clinical use. Please do not enter real patient information."
 } as const;
+
+export const ivfHospital = {
+  name: "Aarogya Fertility Centre",
+  phone: "+91 80 4000 2280",
+  email: "hello@aarogyafertility.example",
+  location: "Bengaluru, Karnataka",
+  demoNotice: "Interactive IVF and fertility demo with fictional records. Not for clinical use. Please do not enter real patient information."
+} as const;

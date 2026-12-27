@@ -21,9 +21,9 @@ export type DentalStockMovement = { id: string; itemId: string; batchId: string;
 export type SterilizationRecord = { id: string; instrumentBatch: string; cycle: string; at: string; staff: string; note: string };
 export type DentalStaff = { id: string; name: string; role: DentalRole; shift: string; active: boolean };
 export type DentalExpense = { id: string; description: string; amount: number; at: string };
-export type DentalSettings = { name: string; phone: string; email: string; address: string };
+export type DentalSettings = { name: string; phone: string; email: string; address: string; logoPath: string | null };
 export type DentalData = {
-  version: 1; patients: DentalPatient[]; dentists: Dentist[]; chairs: DentalChair[]; appointments: DentalAppointment[];
+  version: 2; patients: DentalPatient[]; dentists: Dentist[]; chairs: DentalChair[]; appointments: DentalAppointment[];
   teeth: ToothRecord[]; consultations: DentalConsultation[]; plans: TreatmentPlan[]; imaging: DentalImaging[];
   labOrders: DentalLabOrder[]; invoices: DentalInvoice[]; payments: DentalPayment[]; inventory: DentalStockItem[];
   rates: { type: string; price: number }[];

@@ -138,11 +138,11 @@ export function dashboardMetrics(data: DemoData, now = new Date()) {
 }
 
 export function getPatient(data: DemoData, id: string) { return data.patients.find(p => p.id === id); }
-export function visitTrend(data: DemoData) {
-  const today = new Date();
-  return Array.from({ length: 7 }, (_, index) => {
-    const d = new Date(today); d.setDate(today.getDate() - (6 - index));
+export function visitTrend(data: DemoData, days = 7, now = new Date()) {
+  const length = days === 30 ? 30 : 7;
+  return Array.from({ length }, (_, index) => {
+    const d = new Date(now); d.setDate(now.getDate() - (length - 1 - index));
     const key = dateKey(d);
-    return { day: new Intl.DateTimeFormat("en-IN", { weekday: "short" }).format(d), OPD: data.appointments.filter(a => dateKey(new Date(a.at)) === key && a.status !== "Cancelled").length, IPD: data.admissions.filter(a => dateKey(new Date(a.admittedAt)) === key).length };
+    return { day: new Intl.DateTimeFormat("en-IN", length === 7 ? { weekday: "short" } : { day: "numeric", month: "short" }).format(d), OPD: data.appointments.filter(a => dateKey(new Date(a.at)) === key && a.status !== "Cancelled").length, IPD: data.admissions.filter(a => dateKey(new Date(a.admittedAt)) === key).length };
   });
 }

@@ -23,6 +23,7 @@ export function AppointmentManager() {
   const [view, setView] = useState<"list"|"daily"|"weekly">("list");
   const [query,setQuery]=useState(""); const [doctor,setDoctor]=useState("All doctors"); const [status,setStatus]=useState("All statuses"); const [day,setDay]=useState(()=>dateKey(new Date())); const [dateFilter,setDateFilter]=useState("Selected date");
   const [confirm,setConfirm]=useState<{appointment:Appointment; status:"Cancelled"|"No show"}|null>(null); const [message,setMessage]=useState("");
+  useEffect(() => { const params = new URLSearchParams(window.location.search); const selectedDoctor = params.get("doctor"); if (selectedDoctor && data.doctors.some(item => item.name === selectedDoctor)) { const timer = window.setTimeout(() => setDoctor(selectedDoctor), 0); return () => window.clearTimeout(timer); } }, [data.doctors]);
   useEffect(() => { if (!tour.journeyId) return; const timer=window.setTimeout(()=>{setView("list");setDateFilter("All dates");setQuery("");setDoctor("All doctors");setStatus("All statuses");},0); return ()=>window.clearTimeout(timer); },[tour.journeyId]);
   const now = new Date();
   const today = data.appointments.filter(a=>isToday(a.at));
