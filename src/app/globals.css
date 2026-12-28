@@ -252,7 +252,7 @@ body, .app-frame { min-width:320px; }
 .specialty-container { width:min(1240px,100%); min-height:100dvh; margin:0 auto; padding:0 24px; display:flex; flex-direction:column; }
 .specialty-header { min-height:96px; display:flex; align-items:center; border-bottom:1px solid #E9EFF1; }
 .specialty-brand { display:inline-flex; align-items:center; gap:8px; min-width:0; color:var(--navy); text-decoration:none; font-size:15px; font-weight:750; }
-.specialty-brand img { display:block; width:175px; height:62px; flex:none; object-fit:cover; object-position:center; }
+.specialty-brand img { display:block; width:64px; height:64px; flex:none; object-fit:contain; object-position:center; }
 .specialty-hero { padding:52px 0 42px; }
 .specialty-eyebrow { margin:0 0 9px; color:var(--theme-primary-ink); font-size:14px; font-weight:800; letter-spacing:1.1px; }
 .specialty-hero h1 { margin:0; font-size:clamp(34px,4vw,51px); line-height:1.1; letter-spacing:-1.7px; font-weight:760; }
@@ -293,7 +293,7 @@ body, .app-frame { min-width:320px; }
 .specialty-modal-actions > * { flex:1; min-width:170px; text-align:center; }
 @media(max-width:1050px) { .specialty-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:760px) { .specialty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.specialty-hero { padding:38px 0 34px; }.specialty-featured { grid-template-columns:auto minmax(0,1fr); }.specialty-featured-action { grid-column:1/-1; justify-self:start; } }
-@media(max-width:520px) { .specialty-container { padding:0 16px; }.specialty-header { min-height:78px; }.specialty-brand { gap:3px; font-size:14px; }.specialty-brand img { width:130px; height:51px; }.specialty-hero { padding:31px 0 31px; }.specialty-hero h1 { font-size:36px; letter-spacing:-1.2px; }.specialty-hero > p:last-child { font-size:16px; }.specialty-section-head h2 { font-size:22px; }.specialty-grid { grid-template-columns:1fr; gap:10px; }.specialty-card { min-height:166px; padding:17px; }.specialty-card .specialty-status { top:18px; right:16px; }.specialty-name { margin-top:12px; }.specialty-card-action { padding-top:11px; }.specialty-modal { inset:auto 0 0; width:100%; max-height:82dvh; transform:none; padding:22px 18px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }.specialty-modal-actions { flex-direction:column; }.specialty-modal-actions > * { width:100%; min-width:0; } }
+@media(max-width:520px) { .specialty-container { padding:0 16px; }.specialty-header { min-height:78px; }.specialty-brand { gap:6px; font-size:14px; }.specialty-brand img { width:48px; height:48px; }.specialty-hero { padding:31px 0 31px; }.specialty-hero h1 { font-size:36px; letter-spacing:-1.2px; }.specialty-hero > p:last-child { font-size:16px; }.specialty-section-head h2 { font-size:22px; }.specialty-grid { grid-template-columns:1fr; gap:10px; }.specialty-card { min-height:166px; padding:17px; }.specialty-card .specialty-status { top:18px; right:16px; }.specialty-name { margin-top:12px; }.specialty-card-action { padding-top:11px; }.specialty-modal { inset:auto 0 0; width:100%; max-height:82dvh; transform:none; padding:22px 18px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }.specialty-modal-actions { flex-direction:column; }.specialty-modal-actions > * { width:100%; min-width:0; } }
 @media(max-width:360px) { .specialty-brand span { max-width:118px; line-height:1.25; }.specialty-card { min-height:176px; }.specialty-hero h1 { font-size:33px; } }
 @media(max-width:520px) { .specialty-featured { grid-template-columns:minmax(0,1fr); gap:12px; margin-top:24px; padding:18px; }.specialty-featured h2 { font-size:20px; }.specialty-featured-action { grid-column:auto; width:100%; white-space:normal; } }
 
@@ -725,3 +725,86 @@ body, .app-frame { min-width:320px; }
   .ortho-print-target { position:absolute; top:0; left:0; width:100%; margin:0; border:0; box-shadow:none; }
   .ortho-print-target button { display:none!important; }
 }
+
+/* Shared display mode and compact workspace refinements. */
+:root { --surface:#FFFFFF; --surface-raised:#FFFFFF; --surface-muted:#F6F8FB; --subtle:#526B7A; }
+.specialty-header { justify-content:space-between; gap:16px; }
+.color-mode-toggle { flex:none; }
+.appearance-mode { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; }
+.appearance-mode > div { display:grid; gap:2px; }
+.appearance-mode strong { font-size:14px; }
+.appearance-mode span { color:var(--muted); font-size:14px; }
+.profile-appearance .color-mode-toggle { width:100%; margin-bottom:8px; }
+.ui-card,.dental-card,.venus-metric { box-shadow:0 4px 18px #173B540B; }
+.ui-button,.button-link-primary,.button-link-secondary { transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease; }
+.ui-button:hover:not(:disabled),.button-link-primary:hover,.button-link-secondary:hover { box-shadow:0 3px 12px #173B5418; }
+.ui-modal { border:1px solid var(--line); }
+.dental-content { padding-top:26px; }
+.venus-frame .venus-metric { min-height:138px; padding:18px; }
+.venus-frame .dental-page { gap:20px; }
+@media(max-width:767px) {
+  .topbar-right > .color-mode-toggle { display:none; }
+  .dental-content { padding-top:18px; }
+  .dental-top-actions { gap:8px; }
+  .ui-modal { inset:auto 0 0!important; top:auto!important; left:0!important; right:0!important; width:100%!important; max-height:85dvh; transform:none!important; border-radius:20px 20px 0 0; padding-bottom:calc(20px + env(safe-area-inset-bottom)); }
+  .venus-frame .dental-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .venus-frame .venus-metric { min-height:132px; padding:14px; }
+  .venus-frame .venus-metric strong { font-size:24px; }
+  .venus-frame .dental-page { gap:16px; }
+}
+@media(max-width:520px) {
+  .specialty-header .color-mode-toggle { width:44px; min-width:44px; padding:0; }
+  .specialty-header .color-mode-toggle span { display:none; }
+  .dental-top-actions .color-mode-toggle { order:2; }
+  .venus-frame .dental-top-actions .color-mode-toggle { order:0; }
+  .venus-frame .dental-top-actions .appearance-trigger { flex:0 0 44px; width:44px; min-width:44px; padding:0; font-size:0; }
+}
+@media(max-width:359px) {
+  .venus-frame .venus-metric { min-height:142px; padding:11px; }
+  .venus-frame .venus-metric span,.venus-frame .venus-metric small { font-size:14px; }
+}
+
+:root[data-color-mode="dark"] {
+  color-scheme:dark;
+  --navy:#ECF4F7;
+  --canvas:#0B1821;
+  --surface:#142733;
+  --surface-raised:#1C3340;
+  --surface-muted:#10232E;
+  --subtle:#AEC3CF;
+  --line:#304A59;
+  --muted:#AEC3CF;
+  --theme-primary-ink:color-mix(in srgb,var(--theme-primary) 42%,#FFFFFF) !important;
+  --theme-soft:color-mix(in srgb,var(--theme-primary) 11%,#182D39) !important;
+  --theme-selected:color-mix(in srgb,var(--theme-primary) 19%,#182D39) !important;
+  --theme-light-accent:color-mix(in srgb,var(--theme-primary) 22%,#304A59) !important;
+  --theme-border:color-mix(in srgb,var(--theme-primary) 45%,#AEC3CF) !important;
+  --theme-focus:color-mix(in srgb,var(--theme-primary) 35%,#FFFFFF) !important;
+  --mint:var(--theme-soft) !important;
+}
+:root[data-color-mode="dark"] :is(body,.app-frame,.dental-frame) { background:var(--canvas); color:var(--navy); }
+:root[data-color-mode="dark"] :is(.sidebar,.topbar,.ui-card,.ui-modal,.dental-sidebar,.dental-topbar,.dental-mobile-nav,.dental-card,.dental-kpi,.dental-stat,.dental-kpi-link,.dental-list-row,.dental-record,.dental-procedure,.dental-appointment-card,.dental-select-row,.dental-tour,.dental-tooth,.venus-metric,.venus-row,.specialty-card,.specialty-modal,.demo-assistant-sheet,.demo-tour-tooltip,.appearance-preview,.appearance-swatch,.appearance-preview-body > div,.search-popover,.header-popover,.patient-mobile-card,.clinical-card,.clinical-bed,.form-section,.profile-section,.panel,.kpi-card,.module-stats > div,.appointment-stats > div,.clinical-stats > div,.phase-role-card,.week-day,.more-menu > div,.date-pill,.collapse-toggle) { background:var(--surface); color:var(--navy); border-color:var(--line); }
+:root[data-color-mode="dark"] .specialty-landing { background:var(--canvas); color:var(--navy); }
+:root[data-color-mode="dark"] .bg-white { background-color:var(--surface) !important; }
+:root[data-color-mode="dark"] :is(.specialty-featured,.global-search,.appearance-preview-body,.dental-empty,.readonly-field strong,.venus-trimester,.phase-hospital-logo-preview,.dental-clinic-label,.patient-detail-grid > div,.planned-lines span,.schedule-view-switch,.data-table th) { background:var(--surface-muted); border-color:var(--line); }
+:root[data-color-mode="dark"] .schedule-view-switch button.selected { background:var(--surface-raised); color:var(--theme-primary-ink); }
+:root[data-color-mode="dark"] :is(.ui-button-secondary,.button-link-secondary,.appearance-custom input,.dental-field input,.dental-field select,.dental-field textarea,.dental-role-picker select,.dental-assistant-form input,.form-control,.clinical-field input,.clinical-field select,.clinical-field textarea,.appearance-swatch) { background:var(--surface-raised); color:var(--navy); border-color:var(--line); }
+:root[data-color-mode="dark"] :is(input:not([type="color"]):not([type="checkbox"]),select,textarea) { background-color:var(--surface-raised); color:var(--navy); border-color:var(--line); }
+:root[data-color-mode="dark"] :is(input,textarea)::placeholder { color:#91AAB8; }
+:root[data-color-mode="dark"] :is(.ui-button-ghost,.dental-nav-link,.nav-link,.dental-mobile-nav a,.profile-trigger,.role-option) { color:var(--subtle); }
+:root[data-color-mode="dark"] :is(.dental-heading p:last-child,.dental-brief,.dental-help-text,.dental-empty,.dental-kpi span,.dental-stat span,.dental-list-row span,.dental-record p,.dental-procedure p,.venus-metric span,.venus-row span,.venus-row small,.venus-row p,.venus-overview-toolbar p,.specialty-intro,.specialty-featured p:last-child,.specialty-description,.specialty-section-head p,.appearance-intro p,.appearance-preview-body span,.appearance-preview-body small,.appearance-preview-footer small,.clinical-card p,.clinical-row span,.page-heading p:not(.eyebrow),.section-title p,.kpi-label,.kpi-foot,.module-stats span,.appointment-stats span,.data-table td,.data-table th,.table-person small,.schedule-main small,.schedule-reason,.schedule-time small,.profile-person > div > span,.detail-grid span,.history-list small,.mini-record small,.ui-modal [data-radix-dialog-description]) { color:var(--subtle); }
+:root[data-color-mode="dark"] :is(.dental-card h2,.dental-card h3,.dental-field,.dental-heading h1,.venus-metric strong,.venus-large-number,.venus-profile-grid strong,.venus-overview-toolbar h2,.specialty-hero h1,.specialty-featured h2,.specialty-section-head h2,.specialty-name,.clinical-card h2,.clinical-card h3,.clinical-field,.clinical-checkbox,.clinical-row,.kpi-value,.section-title h2,.module-empty strong,.readonly-field span,.appearance-intro h2,.appearance-preview-body strong,.appearance-swatch,.appearance-mode strong,.table-person strong,.schedule-patient,.week-day-head,.week-appointment a) { color:var(--navy); }
+:root[data-color-mode="dark"] :is(.dental-sidebar,.sidebar,.dental-topbar,.topbar,.dental-mobile-nav,.specialty-header,.specialty-footer,.dental-list-row,.clinical-row,.panel-footer) { border-color:var(--line); }
+:root[data-color-mode="dark"] :is(.dental-nav-link:hover,.dental-nav-link.is-active,.nav-link:hover,.nav-link-active,.role-option:hover,.role-option-active) { color:var(--theme-primary-ink); background:var(--theme-soft); }
+:root[data-color-mode="dark"] .dental-demo-warning { color:#F4D49A; background:#3A301F; border-color:#6F5A32; }
+:root[data-color-mode="dark"] .specialty-status:not(.specialty-status-live),:root[data-color-mode="dark"] .ui-badge-neutral { color:#C1D2DA; background:#28404D; }
+:root[data-color-mode="dark"] :is(.specialty-status-live,.ui-badge-success) { color:#A8E9C7; background:#214537; }
+:root[data-color-mode="dark"] .ui-badge-info { color:#B3DBF2; background:#24445A; }
+:root[data-color-mode="dark"] .ui-badge-warning { color:#F1D39B; background:#4C3C21; }
+:root[data-color-mode="dark"] .ui-badge-danger { color:#F4B6C0; background:#532C37; }
+:root[data-color-mode="dark"] .appearance-swatch.is-selected { background:var(--theme-selected); border-color:var(--theme-border); }
+:root[data-color-mode="dark"] .recharts-text { fill:var(--subtle); }
+:root[data-color-mode="dark"] .recharts-cartesian-grid line { stroke:var(--line); }
+:root[data-color-mode="dark"] :is(.hospital-logo,.phase-hospital-logo,.developer-logo,.dental-logo img,.specialty-brand img) { background:#FFFFFF; border-radius:8px; }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.ui-button,.button-link-primary,.button-link-secondary,.specialty-card { transition:none; } }
+@media print { :root[data-color-mode="dark"] { color-scheme:light; --navy:#173B54; --canvas:#FFFFFF; --surface:#FFFFFF; --surface-raised:#FFFFFF; --subtle:#526B7A; --line:#D9E2E8; --theme-primary-ink:#168B89 !important; --theme-soft:#E9F5F2 !important; --theme-selected:#DAEBEB !important; --theme-light-accent:#C7E1E1 !important; } }

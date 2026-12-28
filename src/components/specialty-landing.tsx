@@ -6,6 +6,7 @@ import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, Building2, X } from "lucide-react";
 import { Button } from "@/components/ui/primitives";
+import { ColorModeToggle } from "@/components/appearance-settings";
 import { hospital } from "@/config/hospital";
 import { maternityDemoRoute, specialties, type Specialty } from "@/config/specialties";
 
@@ -26,7 +27,7 @@ export function SpecialtyLanding() {
   const ModalIcon = selected?.icon;
   return <div className="specialty-landing">
     <div className="specialty-container">
-      <header className="specialty-header"><Link href="/" className="specialty-brand" aria-label="Enclecta Healthcare Solutions home"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} priority unoptimized /><span>Enclecta Healthcare Solutions</span></Link></header>
+      <header className="specialty-header"><Link href="/" className="specialty-brand" aria-label="Enclecta Healthcare Solutions home"><Image src={hospital.developerLogoPath!} alt="Enclecta Ventures LLP" width={1254} height={1254} priority unoptimized /><span>Enclecta Healthcare Solutions</span></Link><ColorModeToggle showLabel/></header>
       <main><div className="specialty-hero"><p className="specialty-eyebrow">ENCLECTA HEALTHCARE SOLUTIONS</p><h1>Healthcare Solutions</h1><p className="specialty-intro">Explore interactive hospital and clinic demos designed around your care teams.</p><p className="specialty-demo-note">Fictional records only. Please do not enter real patient information.</p>
         <section className="specialty-featured" aria-labelledby="venus-demo-heading"><span className="specialty-featured-icon"><Building2 size={27} aria-hidden="true"/></span><div><p className="specialty-featured-label">INTEGRATED HOSPITAL DEMO</p><h2 id="venus-demo-heading">6Venus Fertility &amp; Urology Hospital</h2><p>Explore IVF, gynaecology, maternity, urology, diagnostics and hospital operations in one workspace.</p></div><Link href="/demo/6venus" className="button-link-primary specialty-featured-action">Open 6Venus Demo <ArrowRight size={17} aria-hidden="true"/></Link></section>
       </div>

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { colorModeStorageKey, readColorMode, saveColorMode } from "../src/lib/color-mode";
 import { clearThemePreference, contrastRatio, createThemePalette, defaultTheme, loadThemePreference, normalizeHex, saveThemePreference, themeCssVariables, themePresets, themeScopeForPath, themeStorageKey } from "../src/lib/theme";
 
 test("every preset generates readable text, controls, focus and borders", () => {
@@ -50,4 +51,20 @@ test("direct specialty routes select the intended theme scope", () => {
   assert.equal(themeScopeForPath("/demo/dental/chart"), "dental");
   assert.equal(themeScopeForPath("/demo/ivf-fertility/cycles"), "ivf");
   assert.equal(themeScopeForPath("/demo/orthopaedics"), "orthopaedics");
+  assert.equal(themeScopeForPath("/demo/6venus/maternity"), "6venus");
+});
+
+test("light and dark mode use one global preference without changing demo accent themes", () => {
+  const values = new Map<string, string>();
+  const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+  assert.equal(readColorMode(storage), "light");
+  saveThemePreference(storage, "6venus", { id: "royal-purple", hex: "#714FA2" });
+  saveColorMode(storage, "dark");
+  assert.equal(values.get(colorModeStorageKey), "dark");
+  assert.equal(readColorMode(storage), "dark");
+  assert.equal(loadThemePreference(storage, "6venus").id, "royal-purple");
+  saveColorMode(storage, "light");
+  assert.equal(readColorMode(storage), "light");
+  values.set(colorModeStorageKey, "unexpected");
+  assert.equal(readColorMode(storage), "light");
 });
