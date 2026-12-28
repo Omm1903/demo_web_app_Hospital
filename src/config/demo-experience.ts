@@ -164,6 +164,49 @@ export const ivfHelpTopics = [
   { words: ["procedure"], answer: "Procedures are linked to cycles and updated by staff.", route: `${ivfDemoRoute}/procedures` },
   { words: ["bill", "invoice", "payment"], answer: "Billing creates invoices from recorded procedures and stores simulated payments.", route: `${ivfDemoRoute}/billing` }
 ];
+
+export const venusGuideJourneys = {
+  ivf: { label: "IVF Patient Journey", steps: [
+    { route: "/demo/6venus/patients", target: "venus-patients", title: "Patient profile", description: "Register a fictional patient. The new ID connects every subsequent record.", watch: "patients" },
+    { route: "/demo/6venus/consultations", target: "venus-consult-form", title: "Consultation", description: "Enter a fictional clinician consultation.", watch: "records" },
+    { route: "/demo/6venus/diagnostics", target: "venus-report-form", title: "Investigations", description: "Add a linked fictional investigation report.", watch: "records" },
+    { route: "/demo/6venus/cycles", target: "venus-cycle-form", title: "Cycle registration", description: "Choose a patient and record a cycle. Staff decide and enter every milestone.", watch: "cycles" },
+    { route: "/demo/6venus/cycles", target: "venus-milestone-form", title: "Monitoring and outcome", description: "Record a clinician milestone, then review the timeline.", watch: "milestones" },
+    { route: "/demo/6venus/billing", target: "venus-procedure-form", title: "Procedure documentation", description: "Enter a fictional staff-documented fertility procedure.", watch: "procedures" },
+    { route: "/demo/6venus/embryology", target: "venus-embryology-form", title: "Embryology", description: "Enter an observation and inspect human verification history.", watch: "embryology" },
+    { route: "/demo/6venus/embryology", target: "venus-cryo-form", title: "Cryostorage movement", description: "Log a fictional item location and movement through an explicit staff entry.", watch: "records" },
+    { route: "/demo/6venus/appointments", target: "venus-appointments", title: "Follow-up", description: "Book a fictional follow-up visit.", watch: "appointments" },
+    { route: "/demo/6venus/consultations", target: "venus-consult-form", title: "Recorded outcome", description: "Choose Outcome and enter the clinician-recorded result.", watch: "records" },
+    { route: "/demo/6venus/billing", target: "venus-billing", title: "Package billing", description: "Create an invoice from a documented procedure.", watch: "invoices" },
+    { route: "/demo/6venus/billing", target: "venus-billing", title: "Payment history", description: "Record a simulated payment and review the connected history.", watch: "payments" }
+  ] },
+  male: { label: "Male Fertility & Urology", steps: [
+    { route: "/demo/6venus/urology", target: "venus-urology-form", title: "Urology documentation", description: "Record a simulated clinician consultation or male fertility note.", watch: "records" },
+    { route: "/demo/6venus/diagnostics", target: "venus-report-form", title: "Investigation report", description: "Link a semen analysis, DFI or other report to a patient.", watch: "records" },
+    { route: "/demo/6venus/day-care", target: "venus-daycare-form", title: "Day-care", description: "Document a staff-scheduled procedure and follow its status.", watch: "dayCare" }
+  ] },
+  doctor: { label: "Doctor Consultation", steps: [
+    { route: "/demo/6venus/appointments", target: "venus-appointments", title: "Visit queue", description: "Review the shared appointment journey.", watch: "appointments" },
+    { route: "/demo/6venus/consultations", target: "venus-consult-form", title: "Record consultation", description: "Enter a fictional clinician observation and follow-up.", watch: "records" }
+  ] },
+  daycare: { label: "Day-care Procedure", steps: [
+    { route: "/demo/6venus/day-care", target: "venus-daycare-form", title: "Schedule procedure", description: "Create a fictional day-care booking.", watch: "dayCare" },
+    { route: "/demo/6venus/day-care", target: "venus-daycare-list", title: "Admission and discharge", description: "Record admission, then discharge with staff-entered notes.", watch: "dayCareStatus" }
+  ] },
+  billing: { label: "Hospital Billing", steps: [
+    { route: "/demo/6venus/billing", target: "venus-procedure-form", title: "Document procedure", description: "Record a fictional procedure and charge.", watch: "procedures" },
+    { route: "/demo/6venus/billing", target: "venus-billing", title: "Create invoice", description: "Create the linked invoice.", watch: "invoices" },
+    { route: "/demo/6venus/billing", target: "venus-billing", title: "Simulated payment", description: "Enter a partial payment against that invoice.", watch: "payments" }
+  ] },
+  owner: { label: "Hospital Owner Dashboard", steps: [{ route: "/demo/6venus", target: "venus-dashboard", title: "Hospital overview", description: "Filter live figures by department and open a record list.", watch: "overview" }] }
+} as const;
+
+export const venusHelpTopics = [
+  { words: ["ivf", "cycle", "monitor"], response: "Open IVF cycles to create a patient-linked cycle and enter milestones manually.", route: "/demo/6venus/cycles" },
+  { words: ["urology", "semen", "dfi"], response: "Urology records and investigations connect through the same fictional patient ID.", route: "/demo/6venus/urology" },
+  { words: ["bill", "payment", "invoice"], response: "Billing records simulated invoices and payments from documented procedures.", route: "/demo/6venus/billing" },
+  { words: ["theme", "colour", "logo"], response: "Change Theme is in the header. Hospital name and logo are in Settings.", route: "/demo/6venus/settings" }
+];
 export const orthopaedicsTours = {
   doctor: [
     { title: "Today's clinical work", description: "Review the fictional queue and open a patient record.", route: orthopaedicsDemoRoute, target: "overview" },

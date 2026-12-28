@@ -1,4 +1,4 @@
-export type ThemeScope = "maternity" | "ivf" | "dental" | "orthopaedics";
+export type ThemeScope = "maternity" | "ivf" | "dental" | "orthopaedics" | "6venus";
 export type ThemeId = "medical-teal" | "ocean-blue" | "royal-purple" | "forest-green" | "rose-pink" | "midnight-navy" | "warm-copper" | "custom";
 export type ThemeSelection = { id: ThemeId; hex: string };
 export type ThemePalette = {
@@ -25,6 +25,7 @@ export function saveThemePreference(storage: Pick<Storage, "setItem">, scope: Th
 }
 export function clearThemePreference(storage: Pick<Storage, "removeItem">, scope: ThemeScope) { storage.removeItem(themeStorageKey(scope)); }
 export function themeScopeForPath(pathname: string): ThemeScope {
+  if (pathname.startsWith("/demo/6venus")) return "6venus";
   if (pathname.startsWith("/demo/dental")) return "dental";
   if (pathname.startsWith("/demo/ivf-fertility")) return "ivf";
   if (pathname.startsWith("/demo/orthopaedics")) return "orthopaedics";

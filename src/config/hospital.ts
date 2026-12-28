@@ -36,3 +36,11 @@ export const ivfHospital = {
   location: "Bengaluru, Karnataka",
   demoNotice: "Interactive IVF and fertility demo with fictional records. Not for clinical use. Please do not enter real patient information."
 } as const;
+
+export const venusHospital = {
+  name: "6Venus Fertility & Urology Hospital",
+  shortName: "6Venus Hospital",
+  developerLabel: "Powered by Enclecta Ventures LLP",
+  demoNotice: "INTERACTIVE PROPOSAL DEMO · Fictional records only · DEMO — NOT FOR CLINICAL USE",
+  location: "Wakad, Pune"
+} as const;

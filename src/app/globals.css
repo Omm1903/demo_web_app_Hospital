@@ -567,6 +567,41 @@ body, .app-frame { min-width:320px; }
 .dental-kpi-link svg { justify-self:end; color:var(--theme-primary-ink); }
 .dental-chart-period { margin-bottom:18px; }
 .ivf-frame .dental-clinic-label { background:var(--theme-soft); }
+.venus-frame .dental-clinic-label { background:var(--theme-soft); }
+.venus-frame .dental-sidebar { overflow-y:auto; }
+.venus-frame .dental-topbar { flex-wrap:wrap; }
+.venus-frame .dental-top-actions { flex-wrap:wrap; }
+.venus-frame .dental-card { overflow-wrap:anywhere; }
+.venus-filter { max-width:300px; }
+.venus-metric { display:grid; gap:8px; min-height:142px; padding:20px; border:1px solid #E2E9ED; border-radius:16px; background:#fff; box-shadow:0 2px 10px #173B5409; color:#173B54; }
+.venus-metric:hover,.venus-metric:focus-visible { border-color:var(--theme-border); }
+.venus-metric span { color:#516B7A; font-size:14px; font-weight:650; }
+.venus-metric strong { font-size:28px; line-height:1.1; }
+.venus-metric small { display:flex; align-items:center; gap:5px; color:var(--theme-primary-ink); font-size:14px; font-weight:700; }
+.venus-list { display:grid; gap:10px; margin-top:14px; }
+.venus-row { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; width:100%; padding:14px; border:1px solid #E2E9ED; border-radius:12px; background:#fff; color:#173B54; text-align:left; }
+.venus-row > div:first-child { min-width:0; }
+.venus-row strong,.venus-row span,.venus-row small { display:block; }
+.venus-row span,.venus-row small { margin-top:3px; color:#526B7A; font-size:14px; }
+.venus-row p { margin:8px 0 4px; font-size:15px; line-height:1.45; }
+.venus-row-actions,.venus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.venus-patient-button { display:grid; cursor:pointer; min-height:62px; }
+.venus-patient-button:hover,.venus-patient-button.is-selected { border-color:var(--theme-border); background:var(--theme-soft); }
+.venus-profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:10px; margin:15px 0; }
+.venus-profile-grid > span { display:grid; gap:3px; padding:12px; border:1px solid #E2E9ED; border-radius:10px; color:#526B7A; font-size:14px; }
+.venus-profile-grid strong { font-size:22px; color:#173B54; }
+.venus-section-head { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.venus-report-pending { display:grid; gap:10px; padding:14px 0; border-top:1px solid #E2E9ED; }
+.venus-extra-panel { margin-top:18px; }
+.venus-patient-history { display:grid; gap:18px; margin-top:18px; }
+.venus-patient-history section { border-top:1px solid #E2E9ED; padding-top:12px; }
+.venus-patient-history p { margin:7px 0; font-size:15px; }
+.venus-daycare-action { display:grid; gap:8px; margin-top:12px; }
+.venus-payment-form { display:flex; align-items:end; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.venus-payment-form .dental-field { flex:1 1 120px; }
+.venus-highlight { outline:3px solid var(--theme-focus); outline-offset:4px; }
+@media(max-width:1023px) { .venus-frame .dental-columns,.venus-frame .dental-form-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .venus-row { flex-direction:column; }.venus-frame .dental-top-actions { width:100%; justify-content:flex-start; }.venus-frame .dental-role-picker { max-width:100%; }.venus-frame .dental-help-trigger { max-width:calc(100vw - 24px); }.venus-frame .dental-form-grid { grid-template-columns:minmax(0,1fr); } }
 .ivf-frame .dental-nav-link.is-active { color:var(--theme-primary-ink); background:var(--theme-selected); }
 .ivf-patient-picker { display:grid; gap:10px; min-width:0; }
 .ivf-timeline { display:grid; gap:0; margin:18px 0; }
