@@ -258,6 +258,12 @@ body, .app-frame { min-width:320px; }
 .specialty-hero h1 { margin:0; font-size:clamp(34px,4vw,51px); line-height:1.1; letter-spacing:-1.7px; font-weight:760; }
 .specialty-hero > p.specialty-intro { max-width:640px; margin:16px 0 0; color:#536F7E; font-size:18px; line-height:1.5; }
 .specialty-hero > p.specialty-demo-note { width:fit-content; margin-top:18px; padding:8px 12px; border:1px solid var(--theme-border); border-radius:9px; background:var(--theme-soft); color:var(--theme-primary-ink); font-size:14px; font-weight:650; }
+.specialty-featured { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:18px; margin-top:32px; padding:22px; border:1px solid #CADFDF; border-radius:18px; background:#F8FCFB; }
+.specialty-featured-icon { display:grid; place-items:center; width:54px; height:54px; border-radius:14px; background:var(--theme-soft); color:var(--theme-primary-ink); }
+.specialty-featured-label { margin:0 0 5px; color:var(--theme-primary-ink); font-size:14px; font-weight:800; letter-spacing:.06em; }
+.specialty-featured h2 { margin:0; font-size:22px; line-height:1.25; }
+.specialty-featured p:last-child { margin:6px 0 0; color:#526B7A; font-size:15px; line-height:1.45; }
+.specialty-featured-action { white-space:nowrap; }
 .specialty-section { padding-bottom:54px; }
 .specialty-section-head { margin-bottom:20px; }
 .specialty-section-head h2 { margin:0; font-size:24px; line-height:1.25; letter-spacing:-.45px; }
@@ -286,9 +292,10 @@ body, .app-frame { min-width:320px; }
 .specialty-modal-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:23px; }
 .specialty-modal-actions > * { flex:1; min-width:170px; text-align:center; }
 @media(max-width:1050px) { .specialty-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media(max-width:760px) { .specialty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.specialty-hero { padding:38px 0 34px; } }
+@media(max-width:760px) { .specialty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.specialty-hero { padding:38px 0 34px; }.specialty-featured { grid-template-columns:auto minmax(0,1fr); }.specialty-featured-action { grid-column:1/-1; justify-self:start; } }
 @media(max-width:520px) { .specialty-container { padding:0 16px; }.specialty-header { min-height:78px; }.specialty-brand { gap:3px; font-size:14px; }.specialty-brand img { width:130px; height:51px; }.specialty-hero { padding:31px 0 31px; }.specialty-hero h1 { font-size:36px; letter-spacing:-1.2px; }.specialty-hero > p:last-child { font-size:16px; }.specialty-section-head h2 { font-size:22px; }.specialty-grid { grid-template-columns:1fr; gap:10px; }.specialty-card { min-height:166px; padding:17px; }.specialty-card .specialty-status { top:18px; right:16px; }.specialty-name { margin-top:12px; }.specialty-card-action { padding-top:11px; }.specialty-modal { inset:auto 0 0; width:100%; max-height:82dvh; transform:none; padding:22px 18px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }.specialty-modal-actions { flex-direction:column; }.specialty-modal-actions > * { width:100%; min-width:0; } }
 @media(max-width:360px) { .specialty-brand span { max-width:118px; line-height:1.25; }.specialty-card { min-height:176px; }.specialty-hero h1 { font-size:33px; } }
+@media(max-width:520px) { .specialty-featured { grid-template-columns:minmax(0,1fr); gap:12px; margin-top:24px; padding:18px; }.specialty-featured h2 { font-size:20px; }.specialty-featured-action { grid-column:auto; width:100%; white-space:normal; } }
 
 /* Hospital services, finance and administration */
 .phase-note { margin:0; color:#617987; font-size:14px; line-height:1.5; }
@@ -569,8 +576,20 @@ body, .app-frame { min-width:320px; }
 .ivf-frame .dental-clinic-label { background:var(--theme-soft); }
 .venus-frame .dental-clinic-label { background:var(--theme-soft); }
 .venus-frame .dental-sidebar { overflow-y:auto; }
-.venus-frame .dental-topbar { flex-wrap:wrap; }
-.venus-frame .dental-top-actions { flex-wrap:wrap; }
+.venus-frame .dental-topbar { flex-wrap:wrap; gap:12px 24px; }
+.venus-frame .dental-top-actions { flex-wrap:wrap; align-items:end; margin-left:auto; }
+.venus-frame .dental-top-actions .appearance-trigger { width:auto; min-width:148px; padding-inline:14px; white-space:nowrap; }
+.venus-frame .dental-top-actions .button-link-secondary { white-space:nowrap; }
+.venus-frame .dental-role-picker select { min-width:210px; }
+.venus-frame .dental-card-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.venus-frame .dental-heading { align-items:start; }
+.venus-frame .dental-heading h1 { font-size:clamp(28px,3vw,40px); }
+.venus-frame .dental-page > .dental-card-grid { margin-top:2px; }
+.venus-overview-toolbar { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:14px 24px; }
+.venus-overview-toolbar h2 { margin:0; color:#173B54; font-size:20px; line-height:1.25; }
+.venus-overview-toolbar p { margin:4px 0 0; color:#526B7A; font-size:15px; line-height:1.45; }
+.venus-overview-toolbar .venus-filter { flex:0 1 300px; }
+.venus-frame .venus-metric { min-height:148px; align-content:space-between; }
 .venus-frame .dental-card { overflow-wrap:anywhere; }
 .venus-filter { max-width:300px; }
 .venus-metric { display:grid; gap:8px; min-height:142px; padding:20px; border:1px solid #E2E9ED; border-radius:16px; background:#fff; box-shadow:0 2px 10px #173B5409; color:#173B54; }
@@ -603,8 +622,10 @@ body, .app-frame { min-width:320px; }
 .venus-payment-form { display:flex; align-items:end; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .venus-payment-form .dental-field { flex:1 1 120px; }
 .venus-highlight { outline:3px solid var(--theme-focus); outline-offset:4px; }
-@media(max-width:1023px) { .venus-frame .dental-columns,.venus-frame .dental-form-grid { grid-template-columns:minmax(0,1fr); } }
-@media(max-width:600px) { .venus-row { flex-direction:column; }.venus-frame .dental-top-actions { width:100%; justify-content:flex-start; }.venus-frame .dental-role-picker { max-width:100%; }.venus-frame .dental-help-trigger { max-width:calc(100vw - 24px); }.venus-frame .dental-form-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:1450px) { .venus-frame .dental-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:1023px) { .venus-frame .dental-columns,.venus-frame .dental-form-grid { grid-template-columns:minmax(0,1fr); }.venus-frame .dental-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) { .venus-frame .dental-top-actions { margin-left:0; }.venus-frame .dental-role-picker { flex:1 1 100%; }.venus-frame .dental-role-picker select { width:100%; }.venus-frame .dental-top-actions .appearance-trigger,.venus-frame .dental-top-actions .button-link-secondary { flex:1 1 calc(50% - 5px); }.venus-frame .dental-content { padding-bottom:100px; } }
+@media(max-width:600px) { .venus-row { flex-direction:column; }.venus-frame .dental-top-actions { width:100%; justify-content:space-between; }.venus-frame .dental-help-trigger { max-width:calc(100vw - 24px); }.venus-frame .dental-form-grid,.venus-frame .dental-card-grid { grid-template-columns:minmax(0,1fr); }.venus-frame .dental-heading h1 { font-size:28px; }.venus-overview-toolbar .venus-filter { flex-basis:100%; max-width:none; } }
 .ivf-frame .dental-nav-link.is-active { color:var(--theme-primary-ink); background:var(--theme-selected); }
 .ivf-patient-picker { display:grid; gap:10px; min-width:0; }
 .ivf-timeline { display:grid; gap:0; margin:18px 0; }
@@ -665,7 +686,7 @@ body, .app-frame { min-width:320px; }
 .appearance-preview-body span { color:#617987; font-size:12px; }
 .appearance-preview-footer { display:flex; align-items:center; gap:5px; padding:9px 13px; }
 .appearance-preview-footer > span { width:22px; height:8px; border-radius:4px; }
-.appearance-preview-footer button { margin-left:auto; min-height:44px; padding:5px 10px; border-radius:8px; font-size:14px; font-weight:750; }
+.appearance-preview-footer small { margin-left:auto; color:#526B7A; font-size:14px; font-weight:700; }
 .appearance-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .appearance-notice { margin:0; padding:10px 12px; border-radius:9px; background:var(--theme-soft); color:var(--theme-primary-ink); font-size:14px; }
 .appearance-compact { gap:12px; }

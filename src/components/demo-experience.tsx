@@ -26,7 +26,7 @@ export function DemoExperienceProvider({ children }: { children: React.ReactNode
   const router = useRouter();
   const theme = useTheme();
   const pathname = usePathname();
-  const inDemo = pathname !== "/" && !pathname.startsWith("/demo/dental") && !pathname.startsWith("/demo/orthopaedics") && !pathname.startsWith("/demo/ivf-fertility");
+  const inDemo = pathname !== "/" && !pathname.startsWith("/demo/dental") && !pathname.startsWith("/demo/orthopaedics") && !pathname.startsWith("/demo/ivf-fertility") && !pathname.startsWith("/demo/6venus");
   const { data, ready, setRole } = useDemo();
   const [hydrated, setHydrated] = useState(false);
   const [welcome, setWelcome] = useState(false);
