@@ -593,6 +593,9 @@ body, .app-frame { min-width:320px; }
 .venus-section-head { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .venus-report-pending { display:grid; gap:10px; padding:14px 0; border-top:1px solid #E2E9ED; }
 .venus-extra-panel { margin-top:18px; }
+.venus-large-number { display:block; font-size:28px; color:#173B54; }
+.venus-trimester { display:grid; gap:8px; margin:14px 0; padding:12px; border-left:3px solid var(--theme-border); background:#F6F8FB; border-radius:0 10px 10px 0; }
+.venus-newborn-update { margin:14px 0; }
 .venus-patient-history { display:grid; gap:18px; margin-top:18px; }
 .venus-patient-history section { border-top:1px solid #E2E9ED; padding-top:12px; }
 .venus-patient-history p { margin:7px 0; font-size:15px; }

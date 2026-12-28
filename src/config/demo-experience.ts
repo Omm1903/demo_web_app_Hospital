@@ -198,14 +198,36 @@ export const venusGuideJourneys = {
     { route: "/demo/6venus/billing", target: "venus-billing", title: "Create invoice", description: "Create the linked invoice.", watch: "invoices" },
     { route: "/demo/6venus/billing", target: "venus-billing", title: "Simulated payment", description: "Enter a partial payment against that invoice.", watch: "payments" }
   ] },
-  owner: { label: "Hospital Owner Dashboard", steps: [{ route: "/demo/6venus", target: "venus-dashboard", title: "Hospital overview", description: "Filter live figures by department and open a record list.", watch: "overview" }] }
+  owner: { label: "Hospital Owner Dashboard", steps: [{ route: "/demo/6venus", target: "venus-dashboard", title: "Hospital overview", description: "Filter live figures by department and open a record list.", watch: "overview" }] },
+  ivfMaternity: { label: "IVF Consultation to Pregnancy Follow-up", steps: [
+    { route: "/demo/6venus/consultations", target: "venus-consult-form", title: "IVF consultation", description: "Record a fictional clinician consultation for a patient with an IVF cycle.", watch: "records" },
+    { route: "/demo/6venus/maternity", target: "venus-confirm-pregnancy", title: "Explicit pregnancy confirmation", description: "A simulated clinician must record pregnancy confirmation for that patient and cycle.", watch: "pregnancyConfirmations" },
+    { route: "/demo/6venus/antenatal", target: "venus-pregnancy-form", title: "Create antenatal record", description: "Choose the confirmed cycle and preserve the original patient ID.", watch: "pregnancies" },
+    { route: "/demo/6venus/antenatal", target: "venus-antenatal-form", title: "Pregnancy follow-up", description: "Record an antenatal visit and its follow-up date.", watch: "antenatalVisits" }
+  ] },
+  antenatal: { label: "Antenatal Registration & Visit", steps: [
+    { route: "/demo/6venus/antenatal", target: "venus-pregnancy-form", title: "Register pregnancy", description: "Select a fictional patient and enter recorded LMP, EDD and history.", watch: "pregnancies" },
+    { route: "/demo/6venus/antenatal", target: "venus-antenatal-form", title: "Record visit", description: "Enter clinician observations, reports and a follow-up.", watch: "antenatalVisits" }
+  ] },
+  maternity: { label: "Maternity Admission & Delivery", steps: [
+    { route: "/demo/6venus/labour-room", target: "venus-admission-form", title: "Allocate a bed", description: "Admit a fictional antenatal patient to an available maternity bed.", watch: "admissions" },
+    { route: "/demo/6venus/labour-room", target: "venus-delivery-form", title: "Record delivery", description: "Enter maternal, fetal, team and delivery details manually.", watch: "deliveries" }
+  ] },
+  newborn: { label: "Newborn Registration & Discharge", steps: [
+    { route: "/demo/6venus/postnatal", target: "venus-newborn-form", title: "Register newborn", description: "Choose the fictional delivery VEN-D-102 and register its linked newborn.", watch: "newborns" },
+    { route: "/demo/6venus/postnatal", target: "venus-postnatal-form", title: "Maternal recovery", description: "Choose active admission VEN-IP-103 and enter a staff-recorded recovery note.", watch: "postnatalRecords" },
+    { route: "/demo/6venus/postnatal", target: "venus-maternity-discharge", title: "Document discharge", description: "Choose VEN-IP-103 and enter a clinician discharge summary and follow-up date.", watch: "dischargedAdmissions" }
+  ] }
 } as const;
 
 export const venusHelpTopics = [
   { words: ["ivf", "cycle", "monitor"], response: "Open IVF cycles to create a patient-linked cycle and enter milestones manually.", route: "/demo/6venus/cycles" },
   { words: ["urology", "semen", "dfi"], response: "Urology records and investigations connect through the same fictional patient ID.", route: "/demo/6venus/urology" },
   { words: ["bill", "payment", "invoice"], response: "Billing records simulated invoices and payments from documented procedures.", route: "/demo/6venus/billing" },
-  { words: ["theme", "colour", "logo"], response: "Change Theme is in the header. Hospital name and logo are in Settings.", route: "/demo/6venus/settings" }
+  { words: ["theme", "colour", "logo"], response: "Change Theme is in the header. Hospital name and logo are in Settings.", route: "/demo/6venus/settings" },
+  { words: ["pregnancy", "antenatal", "lmp", "edd"], response: "Antenatal Care registers pregnancies and shows staff-entered trimester visits, reports and follow-ups.", route: "/demo/6venus/antenatal" },
+  { words: ["labour", "delivery", "bed", "admission"], response: "Labour Room shows maternity beds, admissions, observations and manually recorded deliveries.", route: "/demo/6venus/labour-room" },
+  { words: ["newborn", "postnatal", "feeding", "vaccination"], response: "Postnatal & Newborn Care links birth, recovery, feeding, vaccination and discharge records.", route: "/demo/6venus/postnatal" }
 ];
 export const orthopaedicsTours = {
   doctor: [
