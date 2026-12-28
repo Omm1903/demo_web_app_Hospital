@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { colorModeStorageKey, readColorMode, saveColorMode } from "../src/lib/color-mode";
 import { clearThemePreference, contrastRatio, createThemePalette, defaultTheme, loadThemePreference, normalizeHex, saveThemePreference, themeCssVariables, themePresets, themeScopeForPath, themeStorageKey } from "../src/lib/theme";
@@ -67,4 +68,21 @@ test("light and dark mode use one global preference without changing demo accent
   assert.equal(readColorMode(storage), "light");
   values.set(colorModeStorageKey, "unexpected");
   assert.equal(readColorMode(storage), "light");
+});
+
+test("shared light and dark text tokens remain readable on their card surfaces", () => {
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const dark = css.match(/:root\[data-color-mode="dark"\] \{([^}]+)\}/)?.[1];
+  assert.ok(dark);
+  const token = (source: string, name: string) => {
+    const value = source.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+    assert.ok(value, `${name} token exists`);
+    return value;
+  };
+  const light = css.slice(0, css.indexOf(":root[data-color-mode=\"dark\"]"));
+  for (const background of [token(dark, "surface"), token(dark, "surface-muted")]) {
+    assert.ok(contrastRatio(token(dark, "navy"), background) >= 7);
+    assert.ok(contrastRatio(token(dark, "subtle"), background) >= 4.5);
+  }
+  for (const name of ["navy", "subtle", "muted"]) assert.ok(contrastRatio(token(light, name), token(light, "surface")) >= 4.5);
 });
